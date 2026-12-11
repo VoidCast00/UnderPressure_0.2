@@ -18,6 +18,9 @@ extends Node
 @export var death: Control
 @export var shop_ui: Control
 @export var quota_ui: Control
+@export var tools_inventory: Control
+@export var depth_label: Label
+
 
 #current environment
 var current_env: Node = null
@@ -57,6 +60,8 @@ func loadWaterEnviroment() -> void:
 	main_menu.hide()
 	depth.hide()
 	oxygen_gauge.show()
+	tools_inventory.show()
+	depth_label.show()
 	loading.show_message("Loading...", "Quota: %d" % Global.quota)
 
 	var days_left := Global.deadline - Global.day
@@ -77,6 +82,8 @@ func loadShopEnviroment() -> void:
 	loading.show_message(text, "Quota: %d" % Global.quota)
 	main_menu.hide()
 	oxygen_gauge.hide()
+	tools_inventory.hide()
+	depth_label.hide()
 	await get_tree().create_timer(2.0).timeout
 	load_env(ShopEnviroment)
 
