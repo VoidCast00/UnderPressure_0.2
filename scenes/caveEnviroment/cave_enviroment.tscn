@@ -882,6 +882,7 @@ grow_vertical = 2
 script = ExtResource("5_hyba4")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="Entities/Camera2D" unique_id=663374839]
+top_level = true
 color = Color(0, 0, 0, 1)
 
 [node name="Fog" type="ColorRect" parent="Entities/Camera2D" unique_id=357890836]
