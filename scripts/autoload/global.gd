@@ -27,6 +27,7 @@ var day:int =  0; #for the start to start counting
 var deadline:int = DAYS_PER_QUOTA;
 var quotaCompletedAmount:int = 0;
 var depthLevel := 0
+const MAX_DEPTH_LEVEL := 1000 #same as the depth slider max
 
 var tutorialDone := false
 
@@ -34,6 +35,7 @@ var tutorialDone := false
 var shop_ui: Control
 var loading_text: LoadingScreen
 var quota_ui: Control
+
 
 
 #=== quota =====================================================================
