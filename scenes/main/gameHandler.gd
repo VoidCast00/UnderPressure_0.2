@@ -26,6 +26,8 @@ extends Node
 var current_env: Node = null
 var is_loading := false
 
+const MIN_LOADING_TIME := 1.0 #seconds the loading screen stays up at least
+
 
 func _ready() -> void:
 	#environments look these up through Global
@@ -128,8 +130,15 @@ func load_env(scene: PackedScene) -> void:
 	is_loading = true
 
 	loading.show()
+	var shown_at := Time.get_ticks_msec()
 
-	await get_tree().process_frame
+	#make sure the loading screen is actually drawn before the heavy work starts
+	#(process_frame fires before rendering, so the old screen would stay frozen instead)
+	for i in 2:
+		if DisplayServer.get_name() == "headless": #nothing gets drawn there
+			await get_tree().process_frame
+		else:
+			await RenderingServer.frame_post_draw
 
 	unload()
 
@@ -140,6 +149,11 @@ func load_env(scene: PackedScene) -> void:
 	#wait until loaded
 	await current_env.ready
 	await get_tree().process_frame
+
+	#keep it up long enough to read, even if loading was quick
+	var left := MIN_LOADING_TIME - (Time.get_ticks_msec() - shown_at) / 1000.0
+	if left > 0.0:
+		await get_tree().create_timer(left).timeout
 
 	loading.hide()
 	is_loading = false

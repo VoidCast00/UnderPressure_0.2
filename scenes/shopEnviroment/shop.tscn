@@ -660,7 +660,7 @@ size = Vector2(203.5, 307)
 
 [node name="Shop" type="Node2D" unique_id=2046859950]
 texture_filter = 1
-position = Vector2(0, -1)
+metadata/_edit_lock_ = true
 
 [node name="Backround" type="Sprite2D" parent="." unique_id=993751961]
 texture_filter = 1
@@ -776,7 +776,7 @@ scale = Vector2(1, 1.357)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Shop/EnterBox" unique_id=1439994587]
-position = Vector2(268, 73.691956)
+position = Vector2(318, 39.793648)
 shape = SubResource("RectangleShape2D_c18aq")
 
 [node name="EasterEgg" type="Button" parent="Shop" unique_id=1493500711]
