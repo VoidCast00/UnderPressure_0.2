@@ -40,7 +40,7 @@ shadow_color = Color(0.15294118, 0.15294118, 0.15294118, 0.8784314)
 shadow_offset = Vector2(8, 5)
 
 [node name="Item" type="PanelContainer" unique_id=649771014]
-offset_right = 278.0
+offset_right = 344.0
 offset_bottom = 28.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_jgblb")
 script = ExtResource("1_3w3rt")
@@ -61,11 +61,14 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(100, 0)
 custom_maximum_size = Vector2(100, -1)
 layout_mode = 2
-size_flags_horizontal = 10
+size_flags_horizontal = 4
 theme_override_colors/font_shadow_color = Color(0.10639998, 0.35, 0.0455, 0.85882354)
 theme_override_font_sizes/font_size = 20
 text = "count"
 horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBox" unique_id=1475561713]
+layout_mode = 2
 
 [node name="Sell" type="Button" parent="HBox" unique_id=403204074]
 custom_minimum_size = Vector2(70, 0)

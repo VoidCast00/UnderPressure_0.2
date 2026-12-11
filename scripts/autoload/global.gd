@@ -20,6 +20,20 @@ const SELL_PRICES := {
 	"osmium": 40,    #14.8 $/s
 }
 
+#icon for each material (same pictures as the dropped ore items)
+const ITEM_ICONS := {
+	"rock": preload("res://scenes/items/oreItem/StoneOreItem.png"),
+	"iron": preload("res://scenes/items/oreItem/IronOreItem.png"),
+	"lapis": preload("res://scenes/items/oreItem/LapisOreItem.png"),
+	"magmarine": preload("res://scenes/items/oreItem/MagmarineOreItem.png"),
+	"gold": preload("res://scenes/items/oreItem/GoldOreItem.png"),
+	"amethyst": preload("res://scenes/items/oreItem/AmethystOreItem.png"),
+	"fluorite": preload("res://scenes/items/oreItem/FluoriteOreItem.png"),
+	"ruby": preload("res://scenes/items/oreItem/RubyOreItem.png"),
+	"platinum": preload("res://scenes/items/oreItem/PlatinumOreItem.png"),
+	"osmium": preload("res://scenes/items/oreItem/OsmiumOreItem.png"),
+}
+
 const DAYS_PER_QUOTA := 3
 
 var quota:int = 250;

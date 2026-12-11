@@ -5,7 +5,7 @@ extends CharacterBody2D
 var glowStickScene:PackedScene = preload("res://scenes/items/glowStick/glow_stick.tscn")
 
 #movement==================================================
-@export var speed: float = 200
+@export var speed: float = 150
 @export var friction: float = 0.4
 @export var acceleration: float = 0.1
 @export var rotation_speed: float = 4
