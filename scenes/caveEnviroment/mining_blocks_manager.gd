@@ -19,6 +19,20 @@ const MINING_TIMES := {
 	"osmium": 2.7,
 }
 
+const ORE_CORRECT_MININGTYPE := {
+	"rock": Inventory.MINING_TOOL.LASER,
+	"iron": Inventory.MINING_TOOL.LASER,
+	"lapis": Inventory.MINING_TOOL.LASER,
+	"magmarine": Inventory.MINING_TOOL.LASER,
+	"gold": Inventory.MINING_TOOL.DRILL,
+	"amethyst": Inventory.MINING_TOOL.CUTTER,
+	"fluorite": Inventory.MINING_TOOL.DRILL,
+	"ruby": Inventory.MINING_TOOL.CUTTER,
+	"platinum": Inventory.MINING_TOOL.DRILL,
+	"osmium": Inventory.MINING_TOOL.DRILL,
+}
+
+
 #crack overlay while mining (one png per stage, 32x32, redraw them if you want)
 const CRACK_STAGES := [
 	"res://scenes/caveGenerator/crack/crack_0.png",
@@ -30,9 +44,6 @@ const CRACK_STAGES := [
 const CRACK_SHADER := "res://scenes/caveEnviroment/crack_mask.gdshader"
 
 @export var cave: CaveManager
-
-#break sounds (empty slot = no sound)
-
 
 @export var block_break: AudioStreamPlayer
 @export var iron_break: AudioStreamPlayer
@@ -46,7 +57,8 @@ const CRACK_SHADER := "res://scenes/caveEnviroment/crack_mask.gdshader"
 @export var fluorite_break: AudioStreamPlayer
 @export var magmarine_break: AudioStreamPlayer
 
-@export var cpu_particles_2d: CPUParticles2D
+@export var miningParticle: CPUParticles2D
+@export var wrongToolMiningParticle: CPUParticles2D
 @export var after_break_par: CPUParticles2D
 
 @onready var break_sounds := {
@@ -62,7 +74,6 @@ const CRACK_SHADER := "res://scenes/caveEnviroment/crack_mask.gdshader"
 	"magmarine": magmarine_break,
 }
 
-#pitch center per ore, so ores sharing a sound still sound different (missing = 1.0)
 const BREAK_PITCH := {
 	"lapis": 0.85,
 	"platinum": 1.3,
@@ -73,6 +84,8 @@ const BREAK_PITCH := {
 @export var items: Node2D
 @export var oreItemScene:PackedScene 
 
+
+var is_mining_correct_tool:= true
 var is_mining := false
 var mining_cell := Vector2i.ZERO
 var mining_type := ""
@@ -102,7 +115,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not is_mining:
 		return
-
+	
+	if not is_mining_correct_tool:
+		return
 	mining_timer += delta
 	var duration: float = MINING_TIMES.get(mining_type, 1.0) / Upgrades.mining_speed()
 
@@ -139,6 +154,10 @@ func _process(delta: float) -> void:
 func startMining(global_pos: Vector2) -> void:
 	var cell := cave.caveTilemap.local_to_map(cave.caveTilemap.to_local(global_pos))
 
+	#particles follow the laser tip every frame
+	miningParticle.global_position = global_pos
+	wrongToolMiningParticle.global_position = global_pos
+
 	#already mining this cell
 	if is_mining and cell == mining_cell:
 		return
@@ -150,18 +169,24 @@ func startMining(global_pos: Vector2) -> void:
 
 	mining_cell = cell
 	mining_type = cave.ores.get(cell, "rock")
+
 	mining_timer = 0.0
 	is_mining = true
-	cpu_particles_2d.global_position = global_pos
-	cpu_particles_2d.emitting = true
 	_show_crack(cell)
+
+	#right tool = dust, wrong tool = sparks (block won't break)
+	is_mining_correct_tool = ORE_CORRECT_MININGTYPE.get(mining_type) == Inventory.currentTool
+	miningParticle.emitting = is_mining_correct_tool
+	wrongToolMiningParticle.emitting = not is_mining_correct_tool
 
 
 func stopMining() -> void:
 	crack.hide()
-	cpu_particles_2d.emitting = false
-	breakPar(cpu_particles_2d.global_position)
+	miningParticle.emitting = false
+	wrongToolMiningParticle.emitting = false
+	breakPar(miningParticle.global_position)
 	is_mining = false
+	
 	mining_cell = Vector2i.ZERO
 	mining_type = ""
 	mining_timer = 0.0
@@ -189,7 +214,7 @@ func _show_crack(cell: Vector2i) -> void:
 	crack.show()
 
 
-#where this cell's tile is inside its png (works for rock, ores and 2x2 crystals)
+#where this cells tile is inside its png (works for rock, ores and 2x2 crystals)
 func _set_crack_mask(mat: ShaderMaterial, prefix: String, layer: TileMapLayer, cell: Vector2i) -> void:
 	var source := layer.tile_set.get_source(layer.get_cell_source_id(cell)) as TileSetAtlasSource
 	var tex_size := Vector2(source.texture.get_size())

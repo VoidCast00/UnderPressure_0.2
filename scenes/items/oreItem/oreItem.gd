@@ -13,27 +13,7 @@ var magnet: bool = false
 var playerRefrence: Player
 
 func _ready() -> void:
-	match oreType:
-		"iron":
-			texture.texture = preload("res://scenes/items/oreItem/IronOreItem.png")
-		"gold":
-			texture.texture = preload("res://scenes/items/oreItem/GoldOreItem.png")
-		"osmium":
-			texture.texture = preload("res://scenes/items/oreItem/OsmiumOreItem.png")
-		"rock":
-			texture.texture = preload("res://scenes/items/oreItem/StoneOreItem.png")
-		"lapis":
-			texture.texture = preload("res://scenes/items/oreItem/LapisOreItem.png")
-		"platinum":
-			texture.texture = preload("res://scenes/items/oreItem/PlatinumOreItem.png")
-		"fluorite":
-			texture.texture = preload("res://scenes/items/oreItem/FluoriteOreItem.png")
-		"amethyst":
-			texture.texture = preload("res://scenes/items/oreItem/AmethystOreItem.png")
-		"ruby":
-			texture.texture = preload("res://scenes/items/oreItem/RubyOreItem.png")
-		"magmarine":
-			texture.texture = preload("res://scenes/items/oreItem/MagmarineOreItem.png")
+	texture.texture = Global.ITEM_ICONS.get(oreType)  #null (no picture) if unknown
 	print(oreType)
 
 func _physics_process(delta: float) -> void:
