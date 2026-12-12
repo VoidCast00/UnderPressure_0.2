@@ -6,13 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://c7i0bkdd8ruyw" path="res://scenes/laser/laser.tscn" id="3_pikvf"]
 [ext_resource type="Texture2D" uid="uid://bb77tm46brmwt" path="res://scenes/drill/Drill_Icon.png" id="4_miglr"]
 [ext_resource type="PackedScene" uid="uid://chevpp33t2dv4" path="res://scenes/drill/drill.tscn" id="5_82eeh"]
+[ext_resource type="Texture2D" uid="uid://cgmu1yjly6vlx" path="res://scenes/drill/PowerCutter_Icon.png" id="7_xu3a2"]
+[ext_resource type="PackedScene" uid="uid://pwn3tnx03eod" path="res://scenes/cutter/cutter.tscn" id="8_f1jgs"]
 
 [sub_resource type="Resource" id="Resource_6hkf2"]
 script = ExtResource("2_tyl16")
 toolName = "Laser"
 icon = ExtResource("3_miglr")
 tool = ExtResource("3_pikvf")
-spawnPoint = "LaserPaw"
+spawnPoint = "LaserSP"
 metadata/_custom_type_script = "uid://c35sfgo475clm"
 
 [sub_resource type="Resource" id="Resource_miglr"]
@@ -21,6 +23,15 @@ toolName = "Drill"
 icon = ExtResource("4_miglr")
 tool = ExtResource("5_82eeh")
 toolType = 1
+spawnPoint = "DrillSP"
+metadata/_custom_type_script = "uid://c35sfgo475clm"
+
+[sub_resource type="Resource" id="Resource_1uw18"]
+script = ExtResource("2_tyl16")
+toolName = "Cutter"
+icon = ExtResource("7_xu3a2")
+tool = ExtResource("8_f1jgs")
+toolType = 2
 spawnPoint = "DrillSP"
 metadata/_custom_type_script = "uid://c35sfgo475clm"
 
@@ -34,7 +45,7 @@ offset_top = 901.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_m1s8h")
-tools = Array[ExtResource("2_tyl16")]([SubResource("Resource_6hkf2"), SubResource("Resource_miglr")])
+tools = Array[ExtResource("2_tyl16")]([SubResource("Resource_6hkf2"), SubResource("Resource_miglr"), SubResource("Resource_1uw18")])
 container = NodePath("HBoxContainer")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1038283633]

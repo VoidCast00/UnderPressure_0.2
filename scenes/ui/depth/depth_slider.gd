@@ -14,7 +14,7 @@ func _ready() -> void:
 
 
 func _update_label(value: float) -> void:
-	label.text = "Depth: %dm" % value
+	label.text = "%dm" % value
 
 
 #save the depth, then dive (game manager handles hiding this + the loading screen)

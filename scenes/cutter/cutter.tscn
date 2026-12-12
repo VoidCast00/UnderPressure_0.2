@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://pwn3tnx03eod"]
 
 [ext_resource type="Script" uid="uid://bg6b5qyafbjjj" path="res://scenes/cutter/cutter.gd" id="1_rvi6d"]
-[ext_resource type="Texture2D" uid="uid://qtjps6mi7uc6" path="res://assets/player/animations/Drill.png" id="2_6c1hc"]
+[ext_resource type="Texture2D" uid="uid://cgmu1yjly6vlx" path="res://scenes/drill/PowerCutter_Icon.png" id="2_6c1hc"]
 [ext_resource type="AudioStream" uid="uid://brhghwo45pwr7" path="res://assets/audio/sfx/player/tazenie.mp3" id="3_ng1id"]
 
-[node name="Cutter" type="Node2D" unique_id=618228298]
+[node name="Cutter" type="Node2D" unique_id=618228298 node_paths=PackedStringArray("cuttingSound", "ray_cast")]
 script = ExtResource("1_rvi6d")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=690358617]
+cuttingSound = NodePath("CuttingSound")
+ray_cast = NodePath("RayCast2D")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=208811733]
 position = Vector2(0, 1)
@@ -20,7 +20,7 @@ position = Vector2(0, -5)
 rotation = -1.5707964
 texture = ExtResource("2_6c1hc")
 
-[node name="DrillSound" type="AudioStreamPlayer" parent="." unique_id=265792210]
+[node name="CuttingSound" type="AudioStreamPlayer" parent="." unique_id=265792210]
 stream = ExtResource("3_ng1id")
 max_polyphony = 5
 bus = &"SFX"

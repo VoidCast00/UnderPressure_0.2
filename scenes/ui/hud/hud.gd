@@ -14,7 +14,7 @@ func _process(_delta: float) -> void:
 	#holding the key swaps the cash label for the full inventory
 	var open := Input.is_action_pressed("inventory")
 	inventory_ui.visible = open
-	cash.visible = not open
+	cash.visible = not open and not oxygen_gauge.visible #O2 tank only shows while diving -> no cash in the water
 
 	#blur kicks in below 25% oxygen and is full strength when empty
 	var ratio := Inventory.oxygen / Inventory.oxygenTankSize
