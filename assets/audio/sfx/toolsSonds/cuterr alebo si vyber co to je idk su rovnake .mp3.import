@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dtmnak6ijcodu"
+path="res://.godot/imported/cuterr alebo si vyber co to je idk su rovnake .mp3-cf0cb190f36d3a768a5d9d85f514024f.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/toolsSonds/cuterr alebo si vyber co to je idk su rovnake .mp3"
+dest_files=["res://.godot/imported/cuterr alebo si vyber co to je idk su rovnake .mp3-cf0cb190f36d3a768a5d9d85f514024f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

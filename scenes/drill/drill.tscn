@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2j4cgxumod7k" path="res://scenes/drill/drill.gd" id="1_wf5ji"]
 [ext_resource type="Texture2D" uid="uid://qtjps6mi7uc6" path="res://assets/player/animations/Drill.png" id="2_mgsw5"]
-[ext_resource type="AudioStream" uid="uid://brhghwo45pwr7" path="res://assets/audio/sfx/player/tazenie.mp3" id="3_fwg8n"]
+[ext_resource type="AudioStream" uid="uid://dtmnak6ijcodu" path="res://assets/audio/sfx/toolsSonds/cuterr alebo si vyber co to je idk su rovnake .mp3" id="3_fwg8n"]
 
 [node name="Drill" type="Node2D" unique_id=490146803 node_paths=PackedStringArray("drillSound", "ray_cast")]
 script = ExtResource("1_wf5ji")
@@ -22,5 +22,6 @@ texture = ExtResource("2_mgsw5")
 
 [node name="DrillSound" type="AudioStreamPlayer" parent="." unique_id=2077803170]
 stream = ExtResource("3_fwg8n")
+volume_db = -5.0
 max_polyphony = 5
 bus = &"SFX"

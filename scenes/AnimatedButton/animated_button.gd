@@ -34,7 +34,8 @@ func _button_press() -> void:
 	animation_tween.chain().tween_property(self, "scale", hover_scale, press_animation_lenght_2)
 	
 	var soundStream:= AudioStreamPlayer.new()
-	soundStream.stream = load("res://assets/audio/sfx/ui/animatedButtonPressed.mp3")
+	soundStream.stream = load("res://assets/audio/sfx/ui/buttoname.wav")
+	soundStream.volume_db -= 30
 	get_tree().root.add_child(soundStream)
 	soundStream.play()
 	soundStream.finished.connect(func(): soundStream.queue_free())

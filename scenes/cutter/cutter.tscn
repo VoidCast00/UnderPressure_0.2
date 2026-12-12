@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bg6b5qyafbjjj" path="res://scenes/cutter/cutter.gd" id="1_rvi6d"]
 [ext_resource type="Texture2D" uid="uid://cgmu1yjly6vlx" path="res://scenes/drill/PowerCutter_Icon.png" id="2_6c1hc"]
-[ext_resource type="AudioStream" uid="uid://brhghwo45pwr7" path="res://assets/audio/sfx/player/tazenie.mp3" id="3_ng1id"]
+[ext_resource type="AudioStream" uid="uid://dtmnak6ijcodu" path="res://assets/audio/sfx/toolsSonds/cuterr alebo si vyber co to je idk su rovnake .mp3" id="3_6c1hc"]
 
 [node name="Cutter" type="Node2D" unique_id=618228298 node_paths=PackedStringArray("cuttingSound", "ray_cast")]
 script = ExtResource("1_rvi6d")
@@ -21,6 +21,6 @@ rotation = -1.5707964
 texture = ExtResource("2_6c1hc")
 
 [node name="CuttingSound" type="AudioStreamPlayer" parent="." unique_id=265792210]
-stream = ExtResource("3_ng1id")
+stream = ExtResource("3_6c1hc")
 max_polyphony = 5
 bus = &"SFX"
