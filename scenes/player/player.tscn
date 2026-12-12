@@ -732,7 +732,7 @@ colors = PackedColorArray(1, 1, 1, 1, 0.8979547, 0.8979547, 0.8979547, 0.7833710
 gradient = SubResource("Gradient_0owmy")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.08685446, 0.025821596)
+fill_to = Vector2(0.5641026, 0.03846154)
 
 [node name="Player" type="CharacterBody2D" unique_id=698144906 node_paths=PackedStringArray("light", "BubblesParticles") groups=["player"]]
 collision_mask = 6

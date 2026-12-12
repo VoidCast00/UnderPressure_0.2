@@ -20,6 +20,7 @@ ray_cast = NodePath("RayCast")
 
 [node name="RayCast" type="RayCast2D" parent="." unique_id=617450597]
 collision_mask = 4
+hit_from_inside = true
 
 [node name="LaserSound" type="AudioStreamPlayer" parent="." unique_id=1319459984]
 stream = ExtResource("2_j8ec3")
