@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://riojr54j8c3w"]
 
-[ext_resource type="Script" path="res://scenes/ui/hud/hud.gd" id="1_hud"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/InventoryUI.tscn" id="2_inv"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/OxygenGauge.tscn" id="3_gauge"]
-[ext_resource type="Shader" path="res://scenes/ui/hud/low_o2_blur.gdshader" id="4_blur"]
+[ext_resource type="Script" uid="uid://15clqpwmqig6" path="res://scenes/ui/hud/hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" uid="uid://ds3ogisfxt6j6" path="res://scenes/ui/hud/InventoryUI.tscn" id="2_inv"]
+[ext_resource type="PackedScene" uid="uid://ch0n8lrwocx0r" path="res://scenes/ui/hud/OxygenGauge.tscn" id="3_gauge"]
+[ext_resource type="Shader" uid="uid://c2he13c0ndpwx" path="res://scenes/ui/hud/low_o2_blur.gdshader" id="4_blur"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 shader = ExtResource("4_blur")
@@ -12,7 +12,7 @@ shader_parameter/strength = 0.0
 [node name="HUD" type="CanvasLayer" unique_id=1158114887]
 script = ExtResource("1_hud")
 
-[node name="LowO2Blur" type="ColorRect" parent="."]
+[node name="LowO2Blur" type="ColorRect" parent="." unique_id=1180599782]
 material = SubResource("ShaderMaterial_blur")
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,9 +21,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="InventoryUI" parent="." instance=ExtResource("2_inv")]
+[node name="InventoryUI" parent="." unique_id=1371574617 instance=ExtResource("2_inv")]
 
-[node name="OxygenGauge" parent="." instance=ExtResource("3_gauge")]
+[node name="OxygenGauge" parent="." unique_id=69015185 instance=ExtResource("3_gauge")]
 
 [node name="Cash" type="Label" parent="." unique_id=1623392781]
 offset_left = 1687.0

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c7i0bkdd8ruyw"]
+
+[ext_resource type="Script" uid="uid://b1vaov1nj4ius" path="res://scenes/laser/laser.gd" id="1_0kheo"]
+
+[node name="Laser" type="Node2D" unique_id=1365522943]
+script = ExtResource("1_0kheo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=180699581]
