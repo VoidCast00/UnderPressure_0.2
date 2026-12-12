@@ -21,12 +21,17 @@ var money_tween: Tween
 @export var trait_upgrades: VBoxContainer
 @export var itemsList: VBoxContainer
 @export var back: AnimatedButton
+@export var sellItemList: VBoxContainer
+@export var detailedSellItem: PackedScene
+@export var panel_container: PanelContainer
+@export var sellAllButton: AnimatedButton
 
 
 func _ready() -> void:
 	back0.pressed.connect(go_back)
 	back1.pressed.connect(go_back)
 	back.pressed.connect(go_back)
+	sellAllButton.pressed.connect(sellAll)
 	var temp_trait_upgrades_list:Array;
 	for id in Upgrades.ALL:
 		var upgradeItem:UpgradeObjUI= UPGRADE_OBJECT.instantiate()
@@ -48,6 +53,9 @@ func _ready() -> void:
 		Item.sellAmount = float(Upgrades.Items[id]["cost"])
 		itemsList.add_child(Item)
 		
+	
+	
+		
 func _on_buy_pressed() -> void:
 	sell.hide()
 	items.hide()
@@ -57,13 +65,35 @@ func _on_buy_pressed() -> void:
 
 func updateSellItemList() -> void:
 	for item in Inventory.items:
-		var itemObj:ItemObjUI= sellMaterialScene.instantiate()
+		var itemObj:ItemObjUI = sellMaterialScene.instantiate()
 		itemObj.itemCount = Inventory.items[item]
 		itemObj.itemName = str(item)
 		itemObj.sellAmount = Global.SELL_PRICES.get(item, 0)
 		itemObj.parent = self
 		item_list.add_child(itemObj)
 
+func showItemDetailed(item):
+	if panel_container.get_children().size() != 0:
+		panel_container.get_children()[0].queue_free()
+	var itemObj:ItemsDetailed = detailedSellItem.instantiate()
+	itemObj.itemName = item.itemName
+	itemObj.sellAmount = item.sellAmount
+	itemObj.itemCount = item.itemCount
+	itemObj.parent = self
+	itemObj.grandparent = item
+	panel_container.add_child(itemObj)
+
+func sellAll():
+	var storedCash = 0
+	for item in Inventory.items.keys():
+		storedCash += roundi(Inventory.items[item] * Global.SELL_PRICES.get(item, 0))
+		Inventory.remove(str(item),Inventory.items[item])
+	for i in sellItemList.get_children():
+		i.queue_free()
+	Inventory.cash += storedCash
+	spawnMoneyParticle(storedCash)
+	
+		
 
 
 func _on_sell_pressed() -> void:
