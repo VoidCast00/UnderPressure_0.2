@@ -9,8 +9,6 @@ script = ExtResource("1_wf5ji")
 drillSound = NodePath("DrillSound")
 ray_cast = NodePath("RayCast2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=22010807]
-
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1520232473]
 position = Vector2(0, 1)
 target_position = Vector2(0, -11)
@@ -19,7 +17,7 @@ hit_from_inside = true
 
 [node name="Drill" type="Sprite2D" parent="." unique_id=1383284116]
 position = Vector2(0, -5)
-rotation = -1.5707964
+rotation = -1.5761449
 texture = ExtResource("2_mgsw5")
 
 [node name="DrillSound" type="AudioStreamPlayer" parent="." unique_id=2077803170]

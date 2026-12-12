@@ -8,7 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dlaywwgkk8406" path="res://assets/player/particles/bubbleBig.png" id="7_0owmy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dovo2"]
-height = 42.0
+radius = 5.0
+height = 29.538696
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ds1xl"]
 atlas = ExtResource("2_75vfm")
@@ -732,7 +733,7 @@ colors = PackedColorArray(1, 1, 1, 1, 0.8979547, 0.8979547, 0.8979547, 0.7833710
 gradient = SubResource("Gradient_0owmy")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.08685446, 0.025821596)
+fill_to = Vector2(0.5641026, 0.03846154)
 
 [node name="Player" type="CharacterBody2D" unique_id=698144906 node_paths=PackedStringArray("light", "BubblesParticles") groups=["player"]]
 collision_mask = 6
@@ -742,7 +743,7 @@ BubblesParticles = NodePath("Bubbles")
 
 [node name="HitBox" type="CollisionShape2D" parent="." unique_id=1134588989]
 z_index = 1
-position = Vector2(0, -0.76934814)
+position = Vector2(0, -4)
 shape = SubResource("CapsuleShape2D_dovo2")
 
 [node name="body" type="AnimatedSprite2D" parent="." unique_id=2046990773]
@@ -804,7 +805,7 @@ autostart = true
 [node name="DrillSP" type="Marker2D" parent="SpawnPoints" unique_id=513049139]
 position = Vector2(0, -21)
 
-[node name="LaserPaw" type="Marker2D" parent="SpawnPoints" unique_id=838592000]
+[node name="LaserSP" type="Marker2D" parent="SpawnPoints" unique_id=838592000]
 position = Vector2(0, -19)
 
 [connection signal="timeout" from="BubblesTimer" to="." method="_on_timer_timeout"]

@@ -49,6 +49,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if main_menu.visible:
 		return
+	#esc closes an open menu first (same as E), only pauses when nothing is open
+	for ui in [shop_ui, quota_ui, depth]:
+		if ui.visible:
+			ui.hide()
+			return
 	switchPause()
 
 
@@ -56,7 +61,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func loadDepthUi() -> void:
 	main_menu.hide()
-	depth.show()
+	depth.visible = not depth.visible #E at the boat again closes it
 
 
 func loadWaterEnviroment() -> void:

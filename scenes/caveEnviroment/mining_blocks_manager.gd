@@ -97,6 +97,7 @@ var crack_textures: Array[Texture2D] = []
 
 
 func _ready() -> void:
+	Inventory.toolChanged.connect(func(): stopMining())
 	Global.mining_manager = self
 	Global.cave_tilemap = cave.caveTilemap
 	for path in CRACK_STAGES:
@@ -176,10 +177,11 @@ func startMining(global_pos: Vector2) -> void:
 	is_mining = true
 	_show_crack(cell)
 
-	#right tool = dust, wrong tool = sparks (block won't break)
+	#right tool = big sparks, wrong tool = small dust (block won't break)
+	#(swapped on purpose: players read the big sparks as "this is working")
 	is_mining_correct_tool = ORE_CORRECT_MININGTYPE.get(mining_type) == Inventory.currentTool
-	miningParticle.emitting = is_mining_correct_tool
-	wrongToolMiningParticle.emitting = not is_mining_correct_tool
+	miningParticle.emitting = not is_mining_correct_tool
+	wrongToolMiningParticle.emitting = is_mining_correct_tool
 
 
 func stopMining() -> void:

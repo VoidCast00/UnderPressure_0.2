@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1vaov1nj4ius" path="res://scenes/laser/laser.gd" id="1_0kheo"]
 [ext_resource type="AudioStream" uid="uid://brhghwo45pwr7" path="res://assets/audio/sfx/player/tazenie.mp3" id="2_j8ec3"]
+[ext_resource type="Texture2D" uid="uid://bfupoqmv4tm04" path="res://scenes/drill/Laser_Icon.png" id="2_kfde8"]
 
 [sub_resource type="Curve" id="Curve_kfde8"]
 _data = [Vector2(0, 0.32584274), 0.0, 0.0, 0, 0, Vector2(1, 0.5842697), 0.0, 0.0, 0, 0]
@@ -17,9 +18,12 @@ laserLine = NodePath("Laser")
 ray_cast = NodePath("RayCast")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=180699581]
+rotation = -1.5711067
+texture = ExtResource("2_kfde8")
 
 [node name="RayCast" type="RayCast2D" parent="." unique_id=617450597]
 collision_mask = 4
+hit_from_inside = true
 
 [node name="LaserSound" type="AudioStreamPlayer" parent="." unique_id=1319459984]
 stream = ExtResource("2_j8ec3")
