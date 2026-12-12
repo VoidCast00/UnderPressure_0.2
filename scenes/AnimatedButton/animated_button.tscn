@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://dckh2a7f767jk"]
 
 [ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/AnimatedButton/animated_button.gd" id="1_2kcng"]
+[ext_resource type="AudioStream" uid="uid://duvmrq25tximh" path="res://assets/audio/sfx/ui/animatedButtonPressed.mp3" id="2_2412a"]
 
 [node name="AnimatedButton" type="Button" unique_id=1128186095]
 offset_right = 8.0
 offset_bottom = 8.0
 script = ExtResource("1_2kcng")
+
+[node name="ButtonPop" type="AudioStreamPlayer" parent="." unique_id=1077122000]
+stream = ExtResource("2_2412a")

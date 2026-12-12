@@ -41,6 +41,7 @@ var day:int =  0; #for the start to start counting
 var deadline:int = DAYS_PER_QUOTA;
 var quotaCompletedAmount:int = 0;
 var depthLevel := 0
+var canPlayQoutaSound = false
 const MAX_DEPTH_LEVEL := 1000 #same as the depth slider max
 
 var tutorialDone := false
@@ -69,6 +70,9 @@ func pay_quota(amount: int) -> void:
 		return
 	Inventory.cash -= paid
 	quotaCompletedAmount += paid
+	if quotaCompletedAmount >= quota:
+		canPlayQoutaSound = true
+		
 
 
 #quota paid -> double it and give a fresh deadline

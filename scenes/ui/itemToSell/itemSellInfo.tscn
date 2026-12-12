@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dar8xdmocolmn" path="res://scenes/ui/itemToSell/detailedSell.gd" id="1_h1ml8"]
 [ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/AnimatedButton/animated_button.gd" id="2_xus5c"]
+[ext_resource type="AudioStream" uid="uid://bqiugu1ki0sof" path="res://assets/audio/sfx/ui/sellButton.mp3" id="3_acrh1"]
 
 [node name="ItemToSellInfo" type="PanelContainer" unique_id=1195793629 node_paths=PackedStringArray("sellButton")]
 offset_right = 115.0
@@ -28,3 +29,6 @@ layout_mode = 2
 text = "Sell"
 script = ExtResource("2_xus5c")
 metadata/_custom_type_script = "uid://cpe2ml4pgkvvj"
+
+[node name="SellSound" type="AudioStreamPlayer" parent="." unique_id=639309037]
+stream = ExtResource("3_acrh1")

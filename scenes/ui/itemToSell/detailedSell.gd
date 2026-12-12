@@ -23,5 +23,11 @@ func sell() -> void:
 	Inventory.cash += roundi(itemCount * sellAmount)
 	Inventory.remove(itemName,itemCount)
 	parent.spawnMoneyParticle(itemCount * sellAmount)
+	
+	var p := AudioStreamPlayer.new()
+	p.stream = $SellSound.stream
+	get_tree().current_scene.add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
 	grandparent.queue_free()
 	self.queue_free()

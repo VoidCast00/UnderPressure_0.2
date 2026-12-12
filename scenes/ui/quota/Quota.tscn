@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://biicdacx6ovr1" path="res://scenes/ui/quota/quota_ui.gd" id="1_w1oiu"]
 [ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/AnimatedButton/animated_button.gd" id="2_yw63d"]
+[ext_resource type="AudioStream" uid="uid://bn4bdbe4dyr4b" path="res://assets/audio/sfx/ui/qutaPayed.mp3" id="3_av8e4"]
 
-[node name="Quota" type="Control" unique_id=95708323 node_paths=PackedStringArray("label")]
+[node name="Quota" type="Control" unique_id=95708323 node_paths=PackedStringArray("label", "quota_payed")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,6 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_w1oiu")
 label = NodePath("Label")
+quota_payed = NodePath("QuotaPayed")
 
 [node name="Label" type="Label" parent="." unique_id=1720607076]
 layout_mode = 1
@@ -58,3 +60,6 @@ theme_override_font_sizes/font_size = 100
 text = "Pay:50"
 script = ExtResource("2_yw63d")
 metadata/_custom_type_script = "uid://cpe2ml4pgkvvj"
+
+[node name="QuotaPayed" type="AudioStreamPlayer" parent="." unique_id=512422263]
+stream = ExtResource("3_av8e4")

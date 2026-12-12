@@ -25,6 +25,7 @@ var money_tween: Tween
 @export var detailedSellItem: PackedScene
 @export var panel_container: PanelContainer
 @export var sellAllButton: AnimatedButton
+@export var sell_all_sound: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -84,17 +85,20 @@ func showItemDetailed(item):
 	panel_container.add_child(itemObj)
 
 func sellAll():
-	var storedCash = 0
-	for item in Inventory.items.keys():
-		storedCash += roundi(Inventory.items[item] * Global.SELL_PRICES.get(item, 0))
-		Inventory.remove(str(item),Inventory.items[item])
-	for i in sellItemList.get_children():
-		i.queue_free()
-	Inventory.cash += storedCash
-	spawnMoneyParticle(storedCash)
-	
+	if Inventory.items.size() > 0:
 		
-
+		var storedCash = 0
+		for item in Inventory.items.keys():
+			storedCash += roundi(Inventory.items[item] * Global.SELL_PRICES.get(item, 0))
+			Inventory.remove(str(item),Inventory.items[item])
+		for i in sellItemList.get_children():
+			i.queue_free()
+		Inventory.cash += storedCash
+		spawnMoneyParticle(storedCash)
+		sell_all_sound.play()
+		
+	else:
+		pass
 
 func _on_sell_pressed() -> void:
 	sell.show()

@@ -11,6 +11,7 @@ extends Button
 @export var press_animation_lenght_1:= 0.1
 @export var press_animation_lenght_2:= 0.1
 
+
 var animation_tween: Tween
 
 
@@ -31,7 +32,7 @@ func _button_press() -> void:
 	
 	animation_tween.tween_property(self, "scale", press_scale, press_animation_lenght_1)
 	animation_tween.chain().tween_property(self, "scale", hover_scale, press_animation_lenght_2)
-
+	
 
 func _button_hover() -> void:
 	if animation_tween:

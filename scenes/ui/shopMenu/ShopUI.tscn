@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cy35m2h8a8vnb" path="res://scenes/ui/itemToBuy/itemToBuy.tscn" id="4_4xbvx"]
 [ext_resource type="PackedScene" uid="uid://dqxju0u6dp1vg" path="res://scenes/ui/itemToSell/itemSellInfo.tscn" id="5_8xlin"]
 [ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/AnimatedButton/animated_button.gd" id="5_rvieu"]
+[ext_resource type="AudioStream" uid="uid://b64lanlllj0he" path="res://assets/audio/sfx/ui/sellAllButton.mp3" id="7_lfxmd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3aygq"]
 bg_color = Color(0.06469653, 0.06469653, 0.06469653, 0.23921569)
@@ -88,7 +89,7 @@ base_font = SubResource("SystemFont_8f7lt")
 variation_embolden = 2.0
 variation_transform = Transform2D(1.11, 0, -0.25, 1.57, 0, 0)
 
-[node name="ShopUI" type="Control" unique_id=1585925505 node_paths=PackedStringArray("item_list", "MoneyParticle", "timer", "buttons", "back0", "back1", "upgradesList", "trait_upgrades", "itemsList", "back", "sellItemList", "panel_container", "sellAllButton")]
+[node name="ShopUI" type="Control" unique_id=1585925505 node_paths=PackedStringArray("item_list", "MoneyParticle", "timer", "buttons", "back0", "back1", "upgradesList", "trait_upgrades", "itemsList", "back", "sellItemList", "panel_container", "sellAllButton", "sell_all_sound")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -113,6 +114,7 @@ sellItemList = NodePath("Pages/Sell/HBoxContainer/ItemPanel/ItemList")
 detailedSellItem = ExtResource("5_8xlin")
 panel_container = NodePath("Pages/Sell/HBoxContainer/PanelContainer")
 sellAllButton = NodePath("Pages/Sell/HBoxContainer/ItemPanel/sellAll")
+sell_all_sound = NodePath("Pages/Sell/HBoxContainer/ItemPanel/SellAllSound")
 
 [node name="Panel" type="Panel" parent="." unique_id=1774445215]
 layout_mode = 1
@@ -343,6 +345,9 @@ theme_override_font_sizes/font_size = 40
 text = "Sell All"
 script = ExtResource("5_rvieu")
 metadata/_custom_type_script = "uid://cpe2ml4pgkvvj"
+
+[node name="SellAllSound" type="AudioStreamPlayer" parent="Pages/Sell/HBoxContainer/ItemPanel" unique_id=314171231]
+stream = ExtResource("7_lfxmd")
 
 [node name="VSeparator" type="VSeparator" parent="Pages/Sell/HBoxContainer" unique_id=1330417884]
 layout_mode = 2

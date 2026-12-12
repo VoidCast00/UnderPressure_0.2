@@ -6,6 +6,7 @@ extends Control
 @onready var max_button: AnimatedButton = $HBoxContainer/Max
 @onready var pay_100: AnimatedButton = $"HBoxContainer/100"
 @onready var pay_50: AnimatedButton = $"HBoxContainer/50"
+@export var quota_payed: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -19,6 +20,9 @@ func _process(_delta: float) -> void:
 		label.text = "Quota was payed (but not for long...)"
 	else:
 		label.text = "Quota: %d" % Global.quota_left()
+	if Global.canPlayQoutaSound == true:
+		quota_payed.play()
+		Global.canPlayQoutaSound = false
 
 
 #fixed buttons only work if you actually have that much cash
