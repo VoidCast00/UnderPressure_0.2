@@ -35,6 +35,7 @@ func _ready() -> void:
 	Global.quota_ui = quota_ui
 	Global.loading_text = loading
 
+	tools_inventory.hide() #visible in the editor, only shown in game while diving
 	Inventory.oxygenDepleted.connect(killPlayer)
 	pause.resume.connect(switchPause)
 	Global.loadDepthUI.connect(loadDepthUi)
