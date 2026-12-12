@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dqxju0u6dp1vg"]
+
+[ext_resource type="Script" uid="uid://dar8xdmocolmn" path="res://scenes/ui/itemToSell/detailedSell.gd" id="1_h1ml8"]
+[ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/AnimatedButton/animated_button.gd" id="2_xus5c"]
+
+[node name="ItemToSellInfo" type="PanelContainer" unique_id=1195793629 node_paths=PackedStringArray("sellButton")]
+offset_right = 115.0
+offset_bottom = 54.0
+script = ExtResource("1_h1ml8")
+sellButton = NodePath("VBoxContainer/sell")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2019121764]
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="VBoxContainer" unique_id=508335258]
+layout_mode = 2
+text = "Item"
+
+[node name="Texture" type="TextureRect" parent="VBoxContainer" unique_id=1054614279]
+layout_mode = 2
+
+[node name="SellAmount" type="Label" parent="VBoxContainer" unique_id=968452720]
+layout_mode = 2
+text = "Value"
+
+[node name="sell" type="Button" parent="VBoxContainer" unique_id=694483812]
+layout_mode = 2
+text = "Sell"
+script = ExtResource("2_xus5c")
+metadata/_custom_type_script = "uid://cpe2ml4pgkvvj"

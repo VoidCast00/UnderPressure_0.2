@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://tbdgcsql6byc" path="res://scenes/ui/UpgradeUI/upgrade.tscn" id="2_8xlin"]
 [ext_resource type="PackedScene" uid="uid://chaugulbspsm5" path="res://scenes/ui/materialSell/materialSellPoint.tscn" id="3_lfxmd"]
 [ext_resource type="PackedScene" uid="uid://cy35m2h8a8vnb" path="res://scenes/ui/itemToBuy/itemToBuy.tscn" id="4_4xbvx"]
+[ext_resource type="PackedScene" uid="uid://dqxju0u6dp1vg" path="res://scenes/ui/itemToSell/itemSellInfo.tscn" id="5_8xlin"]
 [ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/AnimatedButton/animated_button.gd" id="5_rvieu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3aygq"]
@@ -79,10 +80,6 @@ bg_color = Color(0.1028057, 0.22046572, 0.41655725, 1)
 corner_radius_top_right = 32
 corner_radius_bottom_right = 32
 
-[sub_resource type="FontVariation" id="FontVariation_pd0ml"]
-spacing_top = 3
-spacing_bottom = 3
-
 [sub_resource type="SystemFont" id="SystemFont_8f7lt"]
 subpixel_positioning = 0
 
@@ -91,7 +88,7 @@ base_font = SubResource("SystemFont_8f7lt")
 variation_embolden = 2.0
 variation_transform = Transform2D(1.11, 0, -0.25, 1.57, 0, 0)
 
-[node name="ShopUI" type="Control" unique_id=1585925505 node_paths=PackedStringArray("item_list", "sell_value", "Sell_All", "MoneyParticle", "timer", "buttons", "back0", "back1", "upgradesList", "trait_upgrades", "itemsList", "back")]
+[node name="ShopUI" type="Control" unique_id=1585925505 node_paths=PackedStringArray("item_list", "MoneyParticle", "timer", "buttons", "back0", "back1", "upgradesList", "trait_upgrades", "itemsList", "back", "sellItemList", "panel_container", "sellAllButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -100,8 +97,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0klhv")
 item_list = NodePath("Pages/Sell/HBoxContainer/ItemPanel/ItemList")
-sell_value = NodePath("Pages/Sell/HBoxContainer/PanelContainer/VBoxContainer/TextSellValue")
-Sell_All = NodePath("Pages/Sell/HBoxContainer/PanelContainer/VBoxContainer/Sell_All")
 MoneyParticle = NodePath("MoneyParticle")
 timer = NodePath("MoneyParticle/Timer")
 buttons = NodePath("Buttons")
@@ -114,6 +109,10 @@ upgradesList = NodePath("Pages/Buy/HBoxContainer/VBoxContainer/ScrollContainer/U
 trait_upgrades = NodePath("Pages/Buy/HBoxContainer/VBoxContainer2/ScrollContainer2/trait_upgrades")
 itemsList = NodePath("Pages/Items/VBoxContainer/ItemsList")
 back = NodePath("Pages/Items/VBoxContainer/back")
+sellItemList = NodePath("Pages/Sell/HBoxContainer/ItemPanel/ItemList")
+detailedSellItem = ExtResource("5_8xlin")
+panel_container = NodePath("Pages/Sell/HBoxContainer/PanelContainer")
+sellAllButton = NodePath("Pages/Sell/HBoxContainer/ItemPanel/sellAll")
 
 [node name="Panel" type="Panel" parent="." unique_id=1774445215]
 layout_mode = 1
@@ -338,6 +337,13 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 12
 
+[node name="sellAll" type="Button" parent="Pages/Sell/HBoxContainer/ItemPanel" unique_id=1285371526]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Sell All"
+script = ExtResource("5_rvieu")
+metadata/_custom_type_script = "uid://cpe2ml4pgkvvj"
+
 [node name="VSeparator" type="VSeparator" parent="Pages/Sell/HBoxContainer" unique_id=1330417884]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -348,31 +354,6 @@ custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_styles/panel = SubResource("StyleBoxFlat_c18aq")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Pages/Sell/HBoxContainer/PanelContainer" unique_id=983596655]
-layout_mode = 2
-
-[node name="TextSellValue" type="Label" parent="Pages/Sell/HBoxContainer/PanelContainer/VBoxContainer" unique_id=371407738]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-theme_override_fonts/font = SubResource("FontVariation_pd0ml")
-theme_override_font_sizes/font_size = 50
-text = "                   "
-
-[node name="Sell_All" type="Button" parent="Pages/Sell/HBoxContainer/PanelContainer/VBoxContainer" unique_id=368183300]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-theme_override_colors/font_color = Color(0.73783386, 0.66585124, 0.6433071, 1)
-theme_override_font_sizes/font_size = 70
-theme_override_styles/normal = SubResource("StyleBoxFlat_eiwcj")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_afst3")
-theme_override_styles/hover = SubResource("StyleBoxFlat_8f7lt")
-text = " SELL ALL!! "
-script = ExtResource("5_rvieu")
-metadata/_custom_type_script = "uid://cpe2ml4pgkvvj"
 
 [node name="Items" type="Panel" parent="Pages" unique_id=212350302]
 visible = false

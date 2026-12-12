@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ToolsData" format=3 uid="uid://drsqqxau20djs"]
+
+[ext_resource type="Script" uid="uid://c35sfgo475clm" path="res://data/toolsResources/ToolsData.gd" id="1_8pyq8"]
+
+[resource]
+script = ExtResource("1_8pyq8")
+toolName = "Magnet"
+metadata/_custom_type_script = "uid://c35sfgo475clm"

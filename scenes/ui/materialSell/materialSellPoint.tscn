@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckl5r7j0wuhu8" path="res://scenes/ui/materialSell/itemToSell.gd" id="1_3w3rt"]
 [ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/AnimatedButton/animated_button.gd" id="2_f3cv8"]
+[ext_resource type="PackedScene" uid="uid://dqxju0u6dp1vg" path="res://scenes/ui/itemToSell/itemSellInfo.tscn" id="2_xvdcr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgblb"]
 bg_color = Color(0.087226965, 0.31827793, 0.15539667, 1)
@@ -41,9 +42,10 @@ shadow_offset = Vector2(8, 5)
 
 [node name="Item" type="PanelContainer" unique_id=649771014]
 offset_right = 344.0
-offset_bottom = 28.0
+offset_bottom = 23.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_jgblb")
 script = ExtResource("1_3w3rt")
+item_sell_info = ExtResource("2_xvdcr")
 
 [node name="HBox" type="HBoxContainer" parent="." unique_id=1319891233]
 layout_mode = 2
@@ -53,7 +55,7 @@ custom_minimum_size = Vector2(100, 0)
 custom_maximum_size = Vector2(100, -1)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "Item"
 horizontal_alignment = 1
 
@@ -63,7 +65,7 @@ custom_maximum_size = Vector2(100, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_shadow_color = Color(0.10639998, 0.35, 0.0455, 0.85882354)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "count"
 horizontal_alignment = 1
 
@@ -75,11 +77,11 @@ custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_colors/font_color = Color(0.73783386, 0.66585124, 0.6433071, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_3aygq")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_afst3")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8f7lt")
-text = "Sell
+text = "Info
 "
 script = ExtResource("2_f3cv8")
 metadata/_custom_type_script = "uid://cpe2ml4pgkvvj"

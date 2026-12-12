@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://b2ckqh0k0xeai" path="res://scenes/ui/hud/inventory_ui.gd" id="1_inv"]
 
 [node name="InventoryUI" type="PanelContainer" unique_id=1053938935]
-visible = false
 anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
