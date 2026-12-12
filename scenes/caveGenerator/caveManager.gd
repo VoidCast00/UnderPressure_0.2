@@ -26,9 +26,10 @@ const ORE_SOURCES := {
 	"magmarine": 8,
 }
 
-#crystals grow out of walls (2x2 png, one tile per direction)
-#every other ore png has the same layout as the rock png, so ore tile = rock tile
+
 const CRYSTALS := ["amethyst", "ruby"]
+
+
 
 #ore spawning: every ore has its own noise, it spawns where the noise is above "amount"
 #  amount: higher = rarer

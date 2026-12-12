@@ -6,7 +6,6 @@
 [ext_resource type="Shader" uid="uid://dg4hbk5n41ht8" path="res://scenes/caveEnviroment/cave_fog.gdshader" id="4_dx2ph"]
 [ext_resource type="Shader" uid="uid://bximonf5agbam" path="res://scenes/caveEnviroment/cave_background_perlin.gdshader" id="4_g0opn"]
 [ext_resource type="Script" uid="uid://bogf1rka5y8ej" path="res://scenes/caveEnviroment/cave_fog.gd" id="5_4ymr0"]
-[ext_resource type="Script" path="res://scenes/caveEnviroment/depth_atmosphere.gd" id="20_atmos"]
 [ext_resource type="AudioStream" uid="uid://xak3e440bhdx" path="res://assets/audio/sfx/player/breaking bloks.mp3" id="5_b6bav"]
 [ext_resource type="Texture2D" uid="uid://y5xlodybp4wq" path="res://scenes/caveGenerator/Iron.png" id="5_dlsyl"]
 [ext_resource type="Script" uid="uid://ccus05sctsxmx" path="res://scenes/caveEnviroment/perlin_backround.gd" id="5_hyba4"]
@@ -31,6 +30,7 @@
 [ext_resource type="AudioStream" uid="uid://0sye1sxv3rja" path="res://assets/audio/sfx/player/breathing.mp3" id="15_4h610"]
 [ext_resource type="Texture2D" uid="uid://b5ujv6qscuhvf" path="res://scenes/caveGenerator/Fluorite.png" id="15_v8fik"]
 [ext_resource type="Texture2D" uid="uid://d2t8hyuwa73vi" path="res://scenes/caveGenerator/Magmarine.png" id="16_dsp2r"]
+[ext_resource type="Script" uid="uid://dfiau56xl7g28" path="res://scenes/caveEnviroment/depth_atmosphere.gd" id="20_atmos"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3aygq"]
 shader = ExtResource("4_g0opn")
@@ -858,6 +858,10 @@ shader = ExtResource("12_lob5d")
 shader_parameter/fade_start = 1.0
 shader_parameter/fade_end = 0.0
 
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 0.25, 0.65, 1)
+colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.8, 0.2, 1, 1, 0.35, 0.05, 1, 0.6, 0.08, 0.02, 0)
+
 [node name="CaveEnviroment" type="Node2D" unique_id=647867534]
 
 [node name="Entities" type="Node2D" parent="." unique_id=1331239193]
@@ -902,7 +906,7 @@ glow_sticks = NodePath("../GlowSticks")
 
 [node name="Items" type="Node2D" parent="Entities" unique_id=1617692190]
 
-[node name="DepthAtmosphere" type="Node" parent="." node_paths=PackedStringArray("fog", "background", "darkness")]
+[node name="DepthAtmosphere" type="Node" parent="." unique_id=1594802037 node_paths=PackedStringArray("fog", "background", "darkness")]
 script = ExtResource("20_atmos")
 fog = NodePath("../Entities/Camera2D/Fog")
 background = NodePath("../Entities/Camera2D/PerlinBackround")
@@ -910,7 +914,7 @@ darkness = NodePath("../Entities/Camera2D/CanvasModulate")
 
 [node name="Static" type="Node2D" parent="." unique_id=961585314]
 
-[node name="MiningBlocksManager" type="Node" parent="Static" unique_id=1494255721 node_paths=PackedStringArray("cave", "block_break", "iron_break", "gold_break", "amethist_break", "ruby_break", "osmium_break", "cpu_particles_2d", "after_break_par", "items")]
+[node name="MiningBlocksManager" type="Node" parent="Static" unique_id=1494255721 node_paths=PackedStringArray("cave", "block_break", "iron_break", "gold_break", "amethist_break", "ruby_break", "osmium_break", "miningParticle", "wrongToolMiningParticle", "after_break_par", "items")]
 script = ExtResource("5_oupmn")
 cave = NodePath("../WorldGenerator")
 block_break = NodePath("../TileMaps/Cave/BlockBreak")
@@ -919,7 +923,8 @@ gold_break = NodePath("../TileMaps/Cave/goldBreak")
 amethist_break = NodePath("../TileMaps/Cave/amethistBreak")
 ruby_break = NodePath("../TileMaps/Cave/rubyBreak")
 osmium_break = NodePath("../TileMaps/Cave/rubyBreak")
-cpu_particles_2d = NodePath("../BreakingPar")
+miningParticle = NodePath("../BreakingPar")
+wrongToolMiningParticle = NodePath("../WrongToolSparks")
 after_break_par = NodePath("../AfterBreakPar")
 items = NodePath("../../Entities/Items")
 oreItemScene = ExtResource("6_tqpg4")
@@ -965,6 +970,24 @@ spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 15.0
 initial_velocity_max = 60.0
+
+[node name="WrongToolSparks" type="CPUParticles2D" parent="Static"]
+z_index = 5
+emitting = false
+amount = 20
+lifetime = 0.35
+randomness = 0.5
+particle_flag_align_y = true
+direction = Vector2(0, -1)
+spread = 75.0
+gravity = Vector2(0, 500)
+initial_velocity_min = 90.0
+initial_velocity_max = 180.0
+damping_min = 30.0
+damping_max = 60.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_sparks")
 
 [node name="AfterBreakPar" type="CPUParticles2D" parent="Static" unique_id=1678426234]
 modulate = Color(0.3530626, 0.35306263, 0.35306257, 1)

@@ -2,7 +2,12 @@ extends  Node
 
 signal changed(item: String, amount: float)
 signal oxygenDepleted
-
+enum MINING_TOOL{
+	LASER,
+	DRILL,
+	CUTTER,
+}
+var currentTool:= MINING_TOOL.LASER
 var cash:int = 0:
 	set(new_val):
 		cash = clamp(new_val, 0, INT64_MAX)
