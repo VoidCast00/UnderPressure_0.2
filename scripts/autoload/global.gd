@@ -5,6 +5,10 @@ signal loadWaterEnviroment;
 signal loadShopEnviroment;
 signal exitGame;
 
+
+var cave_tilemap:TileMapLayer
+var mining_manager:MiningBlocksManager
+
 #money you get for selling one of each material
 #(money per second of mining goes up with rarity, see MINING_TIMES in MiningBlocksManager)
 const SELL_PRICES := {

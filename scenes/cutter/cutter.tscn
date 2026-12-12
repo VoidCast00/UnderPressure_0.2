@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://pwn3tnx03eod"]
+
+[ext_resource type="Script" uid="uid://bg6b5qyafbjjj" path="res://scenes/cutter/cutter.gd" id="1_rvi6d"]
+
+[node name="Cutter" type="Node2D" unique_id=618228298]
+script = ExtResource("1_rvi6d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=690358617]

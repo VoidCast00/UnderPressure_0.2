@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dtwhgm3np6oyg"]
 
-[ext_resource type="Script" path="res://scenes/ui/loading/loading_screen.gd" id="1_load"]
+[ext_resource type="Script" uid="uid://caf1q75hmfnit" path="res://scenes/ui/loading/loading_screen.gd" id="1_load"]
 
 [sub_resource type="SystemFont" id="SystemFont_se30j"]
 subpixel_positioning = 0

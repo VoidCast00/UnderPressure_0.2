@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c7i0bkdd8ruyw"]
+
+[ext_resource type="Script" uid="uid://b1vaov1nj4ius" path="res://scenes/laser/laser.gd" id="1_0kheo"]
+[ext_resource type="AudioStream" uid="uid://brhghwo45pwr7" path="res://assets/audio/sfx/player/tazenie.mp3" id="2_j8ec3"]
+
+[sub_resource type="Curve" id="Curve_kfde8"]
+_data = [Vector2(0, 0.32584274), 0.0, 0.0, 0, 0, Vector2(1, 0.5842697), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_bx1b7"]
+colors = PackedColorArray(0, 0, 0.31764707, 1, 0.48406488, 0.00017943144, 0.48948932, 1)
+
+[node name="Laser" type="Node2D" unique_id=1365522943 node_paths=PackedStringArray("LaserSound", "laserLine", "ray_cast")]
+script = ExtResource("1_0kheo")
+LaserSound = NodePath("LaserSound")
+laserLine = NodePath("Laser")
+ray_cast = NodePath("RayCast")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=180699581]
+
+[node name="RayCast" type="RayCast2D" parent="." unique_id=617450597]
+collision_mask = 4
+
+[node name="LaserSound" type="AudioStreamPlayer" parent="." unique_id=1319459984]
+stream = ExtResource("2_j8ec3")
+max_polyphony = 5
+bus = &"SFX"
+
+[node name="Laser" type="Line2D" parent="." unique_id=1959951439]
+z_index = -1
+width_curve = SubResource("Curve_kfde8")
+gradient = SubResource("Gradient_bx1b7")
+texture_mode = 1

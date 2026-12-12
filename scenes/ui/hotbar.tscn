@@ -1,33 +1,23 @@
 [gd_scene format=3 uid="uid://brxektms0i71l"]
 
 [ext_resource type="Script" uid="uid://4y8didtdjw4x" path="res://scenes/ui/hotbar.gd" id="1_m1s8h"]
-[ext_resource type="PackedScene" uid="uid://bd1yqaat02v5m" path="res://slot.tscn" id="1_yjdhc"]
+[ext_resource type="Script" uid="uid://c35sfgo475clm" path="res://data/toolsResources/ToolsData.gd" id="2_tyl16"]
+[ext_resource type="Texture2D" uid="uid://duggghmbem2jy" path="res://assets/traits/None_Oxygen.png" id="3_pikvf"]
+[ext_resource type="Texture2D" uid="uid://qtjps6mi7uc6" path="res://assets/player/animations/Drill.png" id="4_miglr"]
 
-[sub_resource type="InputEventKey" id="InputEventKey_yjdhc"]
-device = -1
-keycode = 49
-unicode = 49
+[sub_resource type="Resource" id="Resource_6hkf2"]
+script = ExtResource("2_tyl16")
+toolName = "Laser"
+icon = ExtResource("3_pikvf")
+metadata/_custom_type_script = "uid://c35sfgo475clm"
 
-[sub_resource type="Shortcut" id="Shortcut_yjdhc"]
-events = [SubResource("InputEventKey_yjdhc")]
+[sub_resource type="Resource" id="Resource_miglr"]
+script = ExtResource("2_tyl16")
+toolName = "Drill"
+icon = ExtResource("4_miglr")
+metadata/_custom_type_script = "uid://c35sfgo475clm"
 
-[sub_resource type="InputEventKey" id="InputEventKey_m1s8h"]
-device = -1
-keycode = 50
-unicode = 50
-
-[sub_resource type="Shortcut" id="Shortcut_tyl16"]
-events = [SubResource("InputEventKey_m1s8h")]
-
-[sub_resource type="InputEventKey" id="InputEventKey_6hkf2"]
-device = -1
-keycode = 51
-unicode = 51
-
-[sub_resource type="Shortcut" id="Shortcut_miglr"]
-events = [SubResource("InputEventKey_6hkf2")]
-
-[node name="toolsInventory" type="Control" unique_id=307621819 node_paths=PackedStringArray("h_box_container")]
+[node name="toolsInventory" type="Control" unique_id=307621819 node_paths=PackedStringArray("container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -37,7 +27,8 @@ offset_top = 901.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_m1s8h")
-h_box_container = NodePath("HBoxContainer")
+tools = Array[ExtResource("2_tyl16")]([SubResource("Resource_6hkf2"), SubResource("Resource_miglr")])
+container = NodePath("HBoxContainer")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1038283633]
 layout_mode = 1
@@ -53,15 +44,3 @@ offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 10
-
-[node name="1" parent="HBoxContainer" unique_id=1449402525 instance=ExtResource("1_yjdhc")]
-layout_mode = 2
-shortcut = SubResource("Shortcut_yjdhc")
-
-[node name="2" parent="HBoxContainer" unique_id=1670632298 instance=ExtResource("1_yjdhc")]
-layout_mode = 2
-shortcut = SubResource("Shortcut_tyl16")
-
-[node name="3" parent="HBoxContainer" unique_id=430618655 instance=ExtResource("1_yjdhc")]
-layout_mode = 2
-shortcut = SubResource("Shortcut_miglr")

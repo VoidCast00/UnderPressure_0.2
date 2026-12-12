@@ -9,10 +9,11 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[node name="slot" type="TextureButton" unique_id=1449402525 node_paths=PackedStringArray("label")]
+[node name="slot" type="TextureButton" unique_id=1449402525 node_paths=PackedStringArray("label", "texture_rect")]
 custom_minimum_size = Vector2(75, 75)
 script = ExtResource("1_c24ra")
 label = NodePath("Label")
+texture_rect = NodePath("TextureRect")
 
 [node name="Panel" type="Panel" parent="." unique_id=1559642016]
 show_behind_parent = true
@@ -30,3 +31,13 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = " 1"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2075898455]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
