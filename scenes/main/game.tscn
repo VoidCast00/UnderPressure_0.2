@@ -147,7 +147,6 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3aygq")
 
 [node name="Label" type="Label" parent="UI/Screens/Death" unique_id=494685014]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
