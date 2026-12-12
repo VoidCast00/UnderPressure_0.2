@@ -10,7 +10,9 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [node name="slot" type="TextureButton" unique_id=1449402525 node_paths=PackedStringArray("label", "texture_rect")]
-custom_minimum_size = Vector2(75, 75)
+custom_minimum_size = Vector2(100, 100)
+offset_right = 112.0
+offset_bottom = 112.0
 script = ExtResource("1_c24ra")
 label = NodePath("Label")
 texture_rect = NodePath("TextureRect")
@@ -28,8 +30,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_8ex6o")
 
 [node name="Label" type="Label" parent="." unique_id=575347798]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_right = 52.173916
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 20
 text = " 1"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2075898455]
