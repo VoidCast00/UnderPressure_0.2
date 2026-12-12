@@ -168,7 +168,6 @@ Just endure it. Just a couple more seconds before the end. At least you can meet
 visible = false
 
 [node name="toolsInventory" parent="UI/Hotbar" unique_id=307621819 instance=ExtResource("9_y58yt")]
-visible = false
 
 [node name="depth" type="CanvasLayer" parent="UI" unique_id=1469461902]
 visible = false
