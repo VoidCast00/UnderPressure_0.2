@@ -37,7 +37,7 @@ func _button_press() -> void:
 	soundStream.stream = load("res://assets/audio/sfx/ui/animatedButtonPressed.mp3")
 	get_tree().root.add_child(soundStream)
 	soundStream.play()
-	soundStream.finished.connect(func(): self.queue_free())
+	soundStream.finished.connect(func(): soundStream.queue_free())
 	print(soundStream)
 	
 

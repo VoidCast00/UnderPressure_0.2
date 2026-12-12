@@ -75,6 +75,7 @@ layer = 2
 visible = false
 
 [node name="Depth" parent="UI/ShopMenus" unique_id=1389341063 instance=ExtResource("6_ktwa8")]
+visible = false
 
 [node name="Loading" type="CanvasLayer" parent="UI" unique_id=1619025196]
 layer = 3
@@ -165,16 +166,12 @@ text = "Theres nothing left in the oxygen tank. Water fills your lung ... and yo
 Just endure it. Just a couple more seconds before the end. At least you can meet them now."
 
 [node name="Hotbar" type="CanvasLayer" parent="UI" unique_id=309682740]
-visible = false
 
 [node name="toolsInventory" parent="UI/Hotbar" unique_id=307621819 instance=ExtResource("9_y58yt")]
-visible = false
 
 [node name="depth" type="CanvasLayer" parent="UI" unique_id=1469461902]
-visible = false
 
 [node name="DepthLabel" type="Label" parent="UI/depth" unique_id=247606273]
-visible = false
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
