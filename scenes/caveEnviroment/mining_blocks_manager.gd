@@ -19,12 +19,16 @@ const MINING_TIMES := {
 	"osmium": 2.7,
 }
 
+#@todo UGPRADE FOR DRILL !!!!!!!!
+const DRILL_MINING_TIMES := 0.5
+
+#if something can be mined by laser automaticly by drill too 
 const ORE_CORRECT_MININGTYPE := {
 	"rock": Inventory.MINING_TOOL.LASER,
 	"iron": Inventory.MINING_TOOL.LASER,
 	"lapis": Inventory.MINING_TOOL.LASER,
 	"magmarine": Inventory.MINING_TOOL.LASER,
-	"gold": Inventory.MINING_TOOL.DRILL,
+	"gold": Inventory.MINING_TOOL.LASER,
 	"amethyst": Inventory.MINING_TOOL.CUTTER,
 	"fluorite": Inventory.MINING_TOOL.DRILL,
 	"ruby": Inventory.MINING_TOOL.CUTTER,
@@ -119,15 +123,17 @@ func _process(delta: float) -> void:
 	if not is_mining:
 		return
 	
-	if not is_mining_correct_tool:
+	if Inventory.currentTool == ORE_CORRECT_MININGTYPE.get(mining_type):
 		return
+		
 	mining_timer += delta
 	var duration: float = MINING_TIMES.get(mining_type, 1.0) / Upgrades.mining_speed()
 
 	#crack stage from mining progress
 	var stage := mini(int(mining_timer / duration * crack_textures.size()), crack_textures.size() - 1)
 	crack.texture = crack_textures[stage]
-
+	if Inventory.currentTool == Inventory.MINING_TOOL.DRILL:
+		duration = DRILL_MINING_TIMES
 	if mining_timer < duration:
 		return
 
