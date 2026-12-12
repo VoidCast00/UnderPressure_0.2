@@ -8,21 +8,13 @@ func _ready() -> void:
 
 
 func listRefresh(oreType):
-	for ore: PickUpSlot in v_box_container.get_children():
-		print(ore)
-		if oreType == ore.oreType:
-			ore.Amount += 1
-			ore.timer = 3.0
-			print("item updated")
+	# children can also be the empty spacers left by slots that are closing
+	for child in v_box_container.get_children():
+		if child is PickUpSlot and not child.is_leaving() and child.oreType == oreType:
+			child.add_one()
 			return
-		
 
 	var oreObj: PickUpSlot = pick_up_notifier_slot.instantiate()
 	oreObj.texture = Global.ITEM_ICONS[oreType]
-	oreObj.Amount = 1
-	oreObj.timer = 3.0
 	oreObj.oreType = oreType
 	v_box_container.add_child(oreObj)
-	print("item added")
-	
-	
