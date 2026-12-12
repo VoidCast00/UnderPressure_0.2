@@ -20,11 +20,13 @@ extends Node
 @export var quota_ui: Control
 @export var tools_inventory: Control
 @export var depth_label: Label
+@export var game_manager: Node
 
 
 #current environment
 var current_env: Node = null
 var is_loading := false
+var waiting_after_death := false #death screen is waiting for any key
 
 const MIN_LOADING_TIME := 1.0 #seconds the loading screen stays up at least
 
@@ -42,6 +44,20 @@ func _ready() -> void:
 	Global.loadWaterEnviroment.connect(loadWaterEnviroment)
 	Global.loadShopEnviroment.connect(loadShopEnviroment)
 	Global.exitGame.connect(exitGame)
+
+
+#after dying: any key / click closes the death screen and goes back to the shop
+#(_input, not _unhandled_input, because the death screen eats mouse clicks)
+func _input(event: InputEvent) -> void:
+	if not waiting_after_death or not event.is_pressed() or event.is_echo():
+		return
+	if not (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton):
+		return
+	waiting_after_death = false
+	get_viewport().set_input_as_handled()
+	death.hide()
+	death.get_node("PressAnyKey").hide()
+	Global.loadShopEnviroment.emit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -99,8 +115,14 @@ func loadShopEnviroment() -> void:
 #=== endings ===================================================================
 
 func killPlayer() -> void:
+	Inventory.items.clear()
+	
 	unload()
 	death.show()
+	#give them time to read, then let any key continue
+	await get_tree().create_timer(2.5).timeout
+	death.get_node("PressAnyKey").show()
+	waiting_after_death = true
 
 
 func loseQuota() -> void:

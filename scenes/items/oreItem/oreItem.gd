@@ -14,7 +14,6 @@ var playerRefrence: Player
 
 func _ready() -> void:
 	texture.texture = Global.ITEM_ICONS.get(oreType)  #null (no picture) if unknown
-	print(oreType)
 
 func _physics_process(delta: float) -> void:
 	if magnet and is_instance_valid(playerRefrence):

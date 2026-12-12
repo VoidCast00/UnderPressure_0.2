@@ -16,7 +16,8 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.021367522, 0.008547009)
 
 [sub_resource type="Curve" id="Curve_nm1d5"]
-_data = [Vector2(0, 0.12745094), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.08823526), 0.0, 0.0, 0, 0]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0.30882347), 0.0, 0.0, 0, 0, Vector2(0.5, 1.1911764), 0.0, 0.0, 0, 0, Vector2(1, 0.2205882), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_he5u6"]
@@ -31,12 +32,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_gn08d")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=915101275]
 layout_mode = 0
 offset_right = 200.0
 offset_bottom = 200.0
+mouse_filter = 2
 texture = SubResource("GradientTexture2D_fxuej")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=447525529]

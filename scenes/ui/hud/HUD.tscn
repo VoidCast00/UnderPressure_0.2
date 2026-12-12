@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ds3ogisfxt6j6" path="res://scenes/ui/hud/InventoryUI.tscn" id="2_inv"]
 [ext_resource type="PackedScene" uid="uid://ch0n8lrwocx0r" path="res://scenes/ui/hud/OxygenGauge.tscn" id="3_gauge"]
 [ext_resource type="Shader" uid="uid://c2he13c0ndpwx" path="res://scenes/ui/hud/low_o2_blur.gdshader" id="4_blur"]
+[ext_resource type="PackedScene" uid="uid://cldhqljaic0k" path="res://scenes/ui/compas/compas.tscn" id="5_compas"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 shader = ExtResource("4_blur")
@@ -34,3 +35,15 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.6001677, 0.43681005, 0.16468826, 1)
 theme_override_font_sizes/font_size = 40
 text = "cash: 0"
+
+[node name="Compas" parent="." instance=ExtResource("5_compas")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -50.0
+offset_top = 10.0
+offset_right = 150.0
+offset_bottom = 210.0
+grow_vertical = 1
+scale = Vector2(0.5, 0.5)

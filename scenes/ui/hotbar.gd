@@ -16,13 +16,11 @@ func _ready() -> void:
 		slot.id = i + 1
 		var tool: ToolsData = tools[i] if i < tools.size() else null
 		if tool != null:
-			print(tools.get(i).icon)
 			slot.texture = tools.get(i).icon
 		slot.pressed.connect(func(): currentSlot = i) #click a slot to select it
 		container.add_child(slot)
 		nodeSlots.append(slot)
 	
-	print(nodeSlots)
 	highlightSlot()
 
 #scroll wheel cycles through the slots (wraps around)

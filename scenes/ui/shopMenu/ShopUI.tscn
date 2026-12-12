@@ -89,7 +89,7 @@ base_font = SubResource("SystemFont_8f7lt")
 variation_embolden = 2.0
 variation_transform = Transform2D(1.11, 0, -0.25, 1.57, 0, 0)
 
-[node name="ShopUI" type="Control" unique_id=1585925505 node_paths=PackedStringArray("item_list", "MoneyParticle", "timer", "buttons", "back0", "back1", "upgradesList", "trait_upgrades", "itemsList", "back", "sellItemList", "panel_container", "sellAllButton", "sell_all_sound")]
+[node name="ShopUI" type="Control" unique_id=1585925505 node_paths=PackedStringArray("item_list", "MoneyParticle", "timer", "buttons", "back0", "back1", "upgradesList", "itemsList", "back", "sellItemList", "panel_container", "sellAllButton", "sell_all_sound")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -107,7 +107,6 @@ UPGRADE_OBJECT = ExtResource("2_8xlin")
 sellMaterialScene = ExtResource("3_lfxmd")
 BuyItem = ExtResource("4_4xbvx")
 upgradesList = NodePath("Pages/Buy/HBoxContainer/VBoxContainer/ScrollContainer/Upgrades")
-trait_upgrades = NodePath("Pages/Buy/HBoxContainer/VBoxContainer2/ScrollContainer2/trait_upgrades")
 itemsList = NodePath("Pages/Items/VBoxContainer/ItemsList")
 back = NodePath("Pages/Items/VBoxContainer/back")
 sellItemList = NodePath("Pages/Sell/HBoxContainer/ItemPanel/ItemList")
@@ -248,32 +247,6 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="Upgrades" type="VBoxContainer" parent="Pages/Buy/HBoxContainer/VBoxContainer/ScrollContainer" unique_id=574894224]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 10
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="Pages/Buy/HBoxContainer" unique_id=1041684853]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="PanelContainer" type="PanelContainer" parent="Pages/Buy/HBoxContainer/VBoxContainer2" unique_id=409420551]
-custom_minimum_size = Vector2(313.555, 47.085)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_s5be7")
-
-[node name="Title" type="Label" parent="Pages/Buy/HBoxContainer/VBoxContainer2/PanelContainer" unique_id=1816154823]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.7372549, 0.6666667, 0.6431373, 1)
-text = "Traits:"
-
-[node name="ScrollContainer2" type="ScrollContainer" parent="Pages/Buy/HBoxContainer/VBoxContainer2" unique_id=738486622]
-custom_minimum_size = Vector2(350, 0)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="trait_upgrades" type="VBoxContainer" parent="Pages/Buy/HBoxContainer/VBoxContainer2/ScrollContainer2" unique_id=1607133444]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 3

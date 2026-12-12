@@ -1,11 +1,22 @@
 extends Control
 
+#needle points from the player to the anchor (the red end points at the anchor)
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@onready var needle: Line2D = $Line2D
+@onready var face: TextureRect = $TextureRect
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	$Line2D.global_rotation = Vector2.RIGHT.rotated(Global. angle_to_point(Vector2.ZERO))
+func _process(_delta: float) -> void:
+	var player := Global.player
+	var anchor := Global.anchor
+	#only in the water: player and anchor only exist in the cave
+	#(hides the children, so the Compas node itself stays free for the buy logic)
+	var in_water := is_instance_valid(player) and is_instance_valid(anchor)
+	needle.visible = in_water
+	face.visible = in_water
+	if not in_water:
+		return
+	#screen positions, so it stays right even if the camera moves or rotates
+	var from := player.get_global_transform_with_canvas().origin
+	var to := anchor.get_global_transform_with_canvas().origin
+	needle.rotation = from.angle_to_point(to)

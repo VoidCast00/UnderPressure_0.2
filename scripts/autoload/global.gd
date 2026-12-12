@@ -9,6 +9,8 @@ signal OrePickedUp(OreType: String);
 
 var cave_tilemap:TileMapLayer
 var mining_manager:MiningBlocksManager
+var player: Player       #diver in the cave (set by the player, freed with the cave)
+var anchor: Node2D       #anchor you swim to, to go back up (set by TransportUp)
 
 #money you get for selling one of each material
 #(money per second of mining goes up with rarity, see MINING_TIMES in MiningBlocksManager)
@@ -41,7 +43,7 @@ const ITEM_ICONS := {
 
 const DAYS_PER_QUOTA := 3
 
-var quota:int = 250;
+var quota:int = 200;
 var day:int =  0; #for the start to start counting
 var deadline:int = DAYS_PER_QUOTA;
 var quotaCompletedAmount:int = 0;
@@ -82,6 +84,6 @@ func pay_quota(amount: int) -> void:
 
 #quota paid -> double it and give a fresh deadline
 func start_next_quota() -> void:
-	quota *= 2
+	quota =  int (quota * 1.5)
 	deadline = day + DAYS_PER_QUOTA
 	quotaCompletedAmount = 0
