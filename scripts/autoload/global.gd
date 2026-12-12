@@ -4,6 +4,7 @@ signal loadDepthUI;  #shop transport -> pick depth -> then loadWaterEnviroment
 signal loadWaterEnviroment;
 signal loadShopEnviroment;
 signal exitGame;
+signal OrePickedUp(OreType: String);
 
 
 var cave_tilemap:TileMapLayer

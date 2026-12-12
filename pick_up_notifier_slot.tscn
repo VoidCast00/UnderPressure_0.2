@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bsn56hdwglur4"]
+
+[ext_resource type="Script" uid="uid://dkbsxfvkmx1ui" path="res://pick_up_notifier_slot.gd" id="1_swir0"]
+[ext_resource type="Texture2D" uid="uid://dqk0wt0m1j2po" path="res://scenes/items/oreItem/GoldOreItem.png" id="2_l3stj"]
+
+[node name="PickUpNotifierSlot" type="PanelContainer" unique_id=1025051337 node_paths=PackedStringArray("textureRect", "amount", "nameLabel")]
+offset_right = 10.0
+offset_bottom = 23.0
+script = ExtResource("1_swir0")
+textureRect = NodePath("HBoxContainer/Texture")
+amount = NodePath("HBoxContainer/Amount")
+nameLabel = NodePath("HBoxContainer/Name")
+metadata/_custom_type_script = "uid://dkbsxfvkmx1ui"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=27463571]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="HBoxContainer" unique_id=340278582]
+visible = false
+layout_mode = 2
+text = "Mineral: "
+
+[node name="Texture" type="TextureRect" parent="HBoxContainer" unique_id=1988360134]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("2_l3stj")
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="HBoxContainer" unique_id=312710508]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "10x"

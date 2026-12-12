@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dm3smp37mlq81" path="res://scenes/ui/quota/Quota.tscn" id="9_se30j"]
 [ext_resource type="PackedScene" uid="uid://brxektms0i71l" path="res://scenes/ui/hotbar.tscn" id="9_y58yt"]
 [ext_resource type="Script" uid="uid://c4inpk4bleqk5" path="res://scenes/main/depthlabel.gd" id="10_5j5yt"]
+[ext_resource type="PackedScene" uid="uid://cbpqpcjda2a8k" path="res://popUpNotifierList.tscn" id="10_kb4no"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uaush"]
 shader = ExtResource("1_gf1f2")
@@ -167,6 +168,8 @@ Just endure it. Just a couple more seconds before the end. At least you can meet
 [node name="Hotbar" type="CanvasLayer" parent="UI" unique_id=309682740]
 
 [node name="toolsInventory" parent="UI/Hotbar" unique_id=307621819 instance=ExtResource("9_y58yt")]
+
+[node name="PopUpNotifier" parent="UI/Hotbar" unique_id=265910468 instance=ExtResource("10_kb4no")]
 
 [node name="depth" type="CanvasLayer" parent="UI" unique_id=1469461902]
 

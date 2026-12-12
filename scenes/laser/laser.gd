@@ -50,7 +50,6 @@ func mine(_delta: float) -> void:
 #returns hit point on the cave, or null
 func get_laser_hit():
 	if not Global.cave_tilemap or not is_clicking():
-		print("null")
 		return null
 		
 
@@ -60,7 +59,6 @@ func get_laser_hit():
 	dir = dir.limit_length(LASER_LENGTH)
 
 	#raycast
-	print(from, " ", from + dir)
 	ray_cast.global_position = from
 	ray_cast.target_position = ray_cast.to_local(from + dir)
 	ray_cast.force_raycast_update()
