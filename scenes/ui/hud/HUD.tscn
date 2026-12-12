@@ -3,9 +3,23 @@
 [ext_resource type="Script" path="res://scenes/ui/hud/hud.gd" id="1_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/InventoryUI.tscn" id="2_inv"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/OxygenGauge.tscn" id="3_gauge"]
+[ext_resource type="Shader" path="res://scenes/ui/hud/low_o2_blur.gdshader" id="4_blur"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = ExtResource("4_blur")
+shader_parameter/strength = 0.0
 
 [node name="HUD" type="CanvasLayer" unique_id=1158114887]
 script = ExtResource("1_hud")
+
+[node name="LowO2Blur" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_blur")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="InventoryUI" parent="." instance=ExtResource("2_inv")]
 
