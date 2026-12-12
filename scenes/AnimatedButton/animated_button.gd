@@ -38,7 +38,6 @@ func _button_press() -> void:
 	get_tree().root.add_child(soundStream)
 	soundStream.play()
 	soundStream.finished.connect(func(): soundStream.queue_free())
-	print(soundStream)
 	
 
 func _button_hover() -> void:

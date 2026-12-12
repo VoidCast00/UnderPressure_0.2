@@ -164,6 +164,24 @@ text = "Theres nothing left in the oxygen tank. Water fills your lung ... and yo
 
 Just endure it. Just a couple more seconds before the end. At least you can meet them now."
 
+[node name="PressAnyKey" type="Label" parent="UI/Screens/Death"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Press any key"
+horizontal_alignment = 1
+
 [node name="Hotbar" type="CanvasLayer" parent="UI" unique_id=309682740]
 
 [node name="toolsInventory" parent="UI/Hotbar" unique_id=307621819 instance=ExtResource("9_y58yt")]
@@ -182,7 +200,7 @@ theme_override_font_sizes/font_size = 30
 text = "Depth level: 1000"
 script = ExtResource("10_5j5yt")
 
-[node name="GameManager" type="Node" parent="." unique_id=1531804948 node_paths=PackedStringArray("sub_viewport", "main_menu", "pause", "oxygen_gauge", "depth", "loading", "lost_quota", "death", "shop_ui", "quota_ui", "tools_inventory", "depth_label")]
+[node name="GameManager" type="Node" parent="." unique_id=1531804948 node_paths=PackedStringArray("sub_viewport", "main_menu", "pause", "oxygen_gauge", "depth", "loading", "lost_quota", "death", "shop_ui", "quota_ui", "tools_inventory", "depth_label", "game_manager")]
 process_mode = 3
 script = ExtResource("2_e3dby")
 sub_viewport = NodePath("../SubViewportContainer/SubViewport")
@@ -199,3 +217,4 @@ shop_ui = NodePath("../UI/Shop/ShopUI")
 quota_ui = NodePath("../UI/ShopMenus/Quota")
 tools_inventory = NodePath("../UI/Hotbar/toolsInventory")
 depth_label = NodePath("../UI/depth/DepthLabel")
+game_manager = NodePath(".")

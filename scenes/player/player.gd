@@ -25,6 +25,7 @@ var start_depth := 0  #what the anchor slider was set to
 
 
 func _ready() -> void:
+	Global.player = self
 	start_y = global_position.y
 	start_depth = Global.depthLevel
 

@@ -18,7 +18,6 @@ var money_tween: Tween
 @export var sellMaterialScene:PackedScene
 @export var BuyItem:PackedScene
 @export var upgradesList: VBoxContainer
-@export var trait_upgrades: VBoxContainer
 @export var itemsList: VBoxContainer
 @export var back: AnimatedButton
 @export var sellItemList: VBoxContainer
@@ -33,18 +32,10 @@ func _ready() -> void:
 	back1.pressed.connect(go_back)
 	back.pressed.connect(go_back)
 	sellAllButton.pressed.connect(sellAll)
-	var temp_trait_upgrades_list:Array;
 	for id in Upgrades.ALL:
 		var upgradeItem:UpgradeObjUI= UPGRADE_OBJECT.instantiate()
 		upgradeItem.id = id
-		if Upgrades.ALL[id]["max_level"] == 1:
-			if Upgrades.get_level(id) == 0:
-				temp_trait_upgrades_list.append(upgradeItem)
-		else: 
-			upgradesList.add_child(upgradeItem)
-	temp_trait_upgrades_list.shuffle()
-	for i in range(3):
-		trait_upgrades.add_child(temp_trait_upgrades_list[i])
+		upgradesList.add_child(upgradeItem)
 	
 	
 	for id in Upgrades.Items:
