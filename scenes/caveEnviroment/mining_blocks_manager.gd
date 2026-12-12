@@ -97,6 +97,8 @@ var crack_textures: Array[Texture2D] = []
 
 
 func _ready() -> void:
+	Global.mining_manager = self
+	Global.cave_tilemap = cave.caveTilemap
 	for path in CRACK_STAGES:
 		crack_textures.append(load(path))
 
