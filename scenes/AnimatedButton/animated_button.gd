@@ -33,6 +33,13 @@ func _button_press() -> void:
 	animation_tween.tween_property(self, "scale", press_scale, press_animation_lenght_1)
 	animation_tween.chain().tween_property(self, "scale", hover_scale, press_animation_lenght_2)
 	
+	var soundStream:= AudioStreamPlayer.new()
+	soundStream.stream = load("res://assets/audio/sfx/ui/animatedButtonPressed.mp3")
+	get_tree().root.add_child(soundStream)
+	soundStream.play()
+	soundStream.finished.connect(func(): self.queue_free())
+	print(soundStream)
+	
 
 func _button_hover() -> void:
 	if animation_tween:
