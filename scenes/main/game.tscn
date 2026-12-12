@@ -165,7 +165,7 @@ text = "Theres nothing left in the oxygen tank. Water fills your lung ... and yo
 
 Just endure it. Just a couple more seconds before the end. At least you can meet them now."
 
-[node name="PressAnyKey" type="Label" parent="UI/Screens/Death"]
+[node name="PressAnyKey" type="Label" parent="UI/Screens/Death" unique_id=1900933780]
 visible = false
 layout_mode = 1
 anchors_preset = 7
@@ -188,6 +188,7 @@ horizontal_alignment = 1
 [node name="toolsInventory" parent="UI/Hotbar" unique_id=307621819 instance=ExtResource("9_y58yt")]
 
 [node name="PopUpNotifier" parent="UI/Hotbar" unique_id=265910468 instance=ExtResource("10_kb4no")]
+mouse_filter = 2
 
 [node name="depth" type="CanvasLayer" parent="UI" unique_id=1469461902]
 
