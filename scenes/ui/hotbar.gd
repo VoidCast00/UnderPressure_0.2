@@ -7,6 +7,8 @@ var slotCount = 4
 var nodeSlots: Array[TextureButton] 
 var currentSlot = 0
 var currentSlotName
+var equipped: Node #tool currently in the player's hand
+var equippedData: ToolsData
 
 func _ready() -> void:
 	for i in range(slotCount):
@@ -34,7 +36,7 @@ func _process(_delta: float) -> void:
 	equipTool()
 
 
-#puts the selected slot's tool into Player/Tool (replaces the old one) and sets Inventory.currentTool
+#puts the selected slot's tool on its spawnpoint in the player (replaces the old one) and sets Inventory.currentTool
 func equipTool() -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:
@@ -42,15 +44,16 @@ func equipTool() -> void:
 	var data: ToolsData = tools[currentSlot] if currentSlot < tools.size() else null
 	if data == null or data.tool == null:
 		return #empty slot, keep holding the old tool
-
-	var holder: Node = player.get_node("Tool")
-	if holder.get_child_count() > 0 and holder.get_child(0).scene_file_path == data.tool.resource_path:
+	if data == equippedData and is_instance_valid(equipped):
 		return #already holding this tool
 
-	for old in holder.get_children():
-		holder.remove_child(old)
-		old.queue_free()
-	holder.add_child(data.tool.instantiate())
+	if is_instance_valid(equipped):
+		equipped.queue_free()
+	#child of the marker -> turns with the player, so the tool always points forward (player's up)
+	var spawn: Node = player.get_node_or_null("SpawnPoints/" + data.spawnPoint) if data.spawnPoint != "" else null
+	equipped = data.tool.instantiate()
+	(spawn if spawn else player.get_node("Tool")).add_child(equipped)
+	equippedData = data
 	Inventory.currentTool = data.toolType
 
 	

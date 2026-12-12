@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4y8didtdjw4x" path="res://scenes/ui/hotbar.gd" id="1_m1s8h"]
 [ext_resource type="Script" uid="uid://c35sfgo475clm" path="res://data/toolsResources/ToolsData.gd" id="2_tyl16"]
+[ext_resource type="Texture2D" uid="uid://bfupoqmv4tm04" path="res://scenes/drill/Laser_Icon.png" id="3_miglr"]
 [ext_resource type="PackedScene" uid="uid://c7i0bkdd8ruyw" path="res://scenes/laser/laser.tscn" id="3_pikvf"]
 [ext_resource type="Texture2D" uid="uid://bb77tm46brmwt" path="res://scenes/drill/Drill_Icon.png" id="4_miglr"]
 [ext_resource type="PackedScene" uid="uid://chevpp33t2dv4" path="res://scenes/drill/drill.tscn" id="5_82eeh"]
@@ -9,7 +10,9 @@
 [sub_resource type="Resource" id="Resource_6hkf2"]
 script = ExtResource("2_tyl16")
 toolName = "Laser"
+icon = ExtResource("3_miglr")
 tool = ExtResource("3_pikvf")
+spawnPoint = "LaserPaw"
 metadata/_custom_type_script = "uid://c35sfgo475clm"
 
 [sub_resource type="Resource" id="Resource_miglr"]
@@ -17,6 +20,8 @@ script = ExtResource("2_tyl16")
 toolName = "Drill"
 icon = ExtResource("4_miglr")
 tool = ExtResource("5_82eeh")
+toolType = 1
+spawnPoint = "DrillSP"
 metadata/_custom_type_script = "uid://c35sfgo475clm"
 
 [node name="toolsInventory" type="Control" unique_id=307621819 node_paths=PackedStringArray("container")]
