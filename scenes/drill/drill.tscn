@@ -2,16 +2,26 @@
 
 [ext_resource type="Script" uid="uid://2j4cgxumod7k" path="res://scenes/drill/drill.gd" id="1_wf5ji"]
 [ext_resource type="Texture2D" uid="uid://qtjps6mi7uc6" path="res://assets/player/animations/Drill.png" id="2_mgsw5"]
+[ext_resource type="AudioStream" uid="uid://brhghwo45pwr7" path="res://assets/audio/sfx/player/tazenie.mp3" id="3_fwg8n"]
 
-[node name="Drill" type="Node2D" unique_id=490146803]
+[node name="Drill" type="Node2D" unique_id=490146803 node_paths=PackedStringArray("drillSound", "ray_cast")]
 script = ExtResource("1_wf5ji")
+drillSound = NodePath("DrillSound")
+ray_cast = NodePath("RayCast2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=22010807]
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1520232473]
-target_position = Vector2(10, 0)
+position = Vector2(-1, 0)
+target_position = Vector2(11, 0)
 collision_mask = 4
+hit_from_inside = true
 
 [node name="Drill" type="Sprite2D" parent="." unique_id=1383284116]
 position = Vector2(5, 0)
 texture = ExtResource("2_mgsw5")
+
+[node name="DrillSound" type="AudioStreamPlayer" parent="." unique_id=2077803170]
+stream = ExtResource("3_fwg8n")
+max_polyphony = 5
+bus = &"SFX"

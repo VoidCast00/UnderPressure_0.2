@@ -1,10 +1,13 @@
 extends TextureButton
 
 @export var label: Label
+@export var texture_rect: TextureRect
 
-var labelNum = 0
-
-func _process(delta: float) -> void:
-	label.text = str(labelNum)
+var id:int	
+var texture:Texture2D
+func _ready() -> void:
+	label.text = str(id)
+	texture_rect.texture = texture
+	
 	
 	

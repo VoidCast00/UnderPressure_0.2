@@ -22,6 +22,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="InventoryUI" parent="." unique_id=1371574617 instance=ExtResource("2_inv")]
+visible = false
 
 [node name="OxygenGauge" parent="." unique_id=69015185 instance=ExtResource("3_gauge")]
 

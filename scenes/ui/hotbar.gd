@@ -1,31 +1,41 @@
 extends Control
 
-@export var h_box_container: HBoxContainer
-
-var slots: Array = [ToolsData]
-var slot = 0
+@export var tools: Array[ToolsData]
+@export var container: HBoxContainer
+var slotTscn:PackedScene = load("res://slot.tscn")
+var slotCount = 4
+var nodeSlots: Array[TextureButton] 
+var currentSlot = 0
+var currentSlotName
 
 func _ready() -> void:
-	slots = h_box_container.get_children()
-	labelEverySlot()
+	for i in range(slotCount):
+		var slot = slotTscn.instantiate()
+		slot.id = i + 1
+		var tool :ToolsData = tools.get(i)
+		if tool != null:
+			print(tools.get(i).icon)
+			slot.texture = tools.get(i).icon
+		container.add_child(slot)
+		nodeSlots.append(slot)
+	
+	print(nodeSlots)
 	highlightSlot()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("inventory1"):
-		slot = 0
+		currentSlot = 0
 	if Input.is_action_just_pressed("inventory2"):
-		slot = 1
+		currentSlot = 1
 	if Input.is_action_just_pressed("inventory3"):
-		slot = 2
+		currentSlot = 2
 	highlightSlot()
 		
 		
-func labelEverySlot():
-	for i in range(3):
-		slots[i].labelNum = i + 1
+
 	
 func highlightSlot():
-	for i in range(3):
-		slots[i].modulate = Color(0.2,0.2,0.2)
-	slots[slot].modulate = Color(1.5,1.5,1.5)
+	for i in range(slotCount):
+		nodeSlots[i].modulate = Color(0.2,0.2,0.2)
+	nodeSlots[currentSlot].modulate = Color(1.5,1.5,1.5)

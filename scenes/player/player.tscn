@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://bds22acncap3y" path="res://assets/player/animations/Scuba_Diver_LegsSprite.png" id="3_lvxji"]
 [ext_resource type="AudioStream" uid="uid://0sye1sxv3rja" path="res://assets/audio/sfx/player/breathing.mp3" id="5_p47bc"]
 [ext_resource type="Texture2D" uid="uid://dlaywwgkk8406" path="res://assets/player/particles/bubbleBig.png" id="7_0owmy"]
-[ext_resource type="PackedScene" uid="uid://c7i0bkdd8ruyw" path="res://scenes/laser/laser.tscn" id="7_qek5x"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dovo2"]
 height = 42.0
@@ -797,8 +796,5 @@ orbit_velocity_max = 0.05
 [node name="BubblesTimer" type="Timer" parent="." unique_id=930073921]
 wait_time = 10.0
 autostart = true
-
-[node name="Laser" parent="." unique_id=1365522943 instance=ExtResource("7_qek5x")]
-position = Vector2(0, -19)
 
 [connection signal="timeout" from="BubblesTimer" to="." method="_on_timer_timeout"]
