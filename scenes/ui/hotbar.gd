@@ -59,5 +59,5 @@ func equipTool() -> void:
 	
 func highlightSlot():
 	for i in range(slotCount):
-		nodeSlots[i].modulate = Color(0.2,0.2,0.2)
+		nodeSlots[i].modulate = Color(0.5,0.5,0.5)
 	nodeSlots[currentSlot].modulate = Color(1.5,1.5,1.5)
