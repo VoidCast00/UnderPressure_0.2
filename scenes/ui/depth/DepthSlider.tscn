@@ -7,9 +7,6 @@
 [ext_resource type="Shader" uid="uid://bximonf5agbam" path="res://scenes/caveEnviroment/cave_background_perlin.gdshader" id="5_fxuej"]
 [ext_resource type="Script" uid="uid://ccus05sctsxmx" path="res://scenes/caveEnviroment/perlin_backround.gd" id="6_0a7kh"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3aygq"]
-bg_color = Color(0.15570343, 0.17016032, 0.278028, 1)
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yfd8a"]
 texture = ExtResource("3_ijka8")
 expand_margin_left = 15.0
@@ -55,12 +52,6 @@ script = ExtResource("1_ghplu")
 v_slider = NodePath("VSlider")
 label = NodePath("Label")
 animated_button = NodePath("AnimatedButton")
-
-[node name="Panel" type="Panel" parent="." unique_id=419693810]
-layout_mode = 0
-offset_right = 1926.0
-offset_bottom = 1087.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_3aygq")
 
 [node name="VSlider" type="VSlider" parent="." unique_id=1683154700]
 show_behind_parent = true

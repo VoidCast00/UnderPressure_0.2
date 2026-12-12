@@ -896,8 +896,9 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("5_4ymr0")
 
-[node name="Player" parent="Entities" unique_id=698144906 instance=ExtResource("1_ibr66")]
+[node name="Player" parent="Entities" unique_id=698144906 node_paths=PackedStringArray("glow_sticks") instance=ExtResource("1_ibr66")]
 position = Vector2(-126, -2)
+glow_sticks = NodePath("../GlowSticks")
 
 [node name="GlowSticks" type="Node2D" parent="Entities" unique_id=759713580]
 

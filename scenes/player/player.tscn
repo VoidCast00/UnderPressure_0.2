@@ -797,6 +797,14 @@ orbit_velocity_max = 0.05
 wait_time = 10.0
 autostart = true
 
-[node name="Tool" type="Node2D" parent="."]
+[node name="Tool" type="Node2D" parent="." unique_id=1907422160]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1115321603]
+
+[node name="DrillSP" type="Marker2D" parent="SpawnPoints" unique_id=513049139]
+position = Vector2(0, -21)
+
+[node name="LaserPaw" type="Marker2D" parent="SpawnPoints" unique_id=838592000]
+position = Vector2(0, -19)
 
 [connection signal="timeout" from="BubblesTimer" to="." method="_on_timer_timeout"]
