@@ -22,6 +22,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_pick_up_range_body_entered(body: Node2D) -> void:
 	if body is Player:
+		Global.OrePickedUp.emit(oreType)
 		Inventory.add(oreType, snapped(randf_range(invervalDown, intervalUp), 0.01))
 		
 		# stop it from being picked up twice or pulled by the magnet
@@ -34,6 +35,7 @@ func _on_pick_up_range_body_entered(body: Node2D) -> void:
 		$PickUp.pitch_scale = randf_range(0.88, 1.2)
 		$PickUp.play()
 		await $PickUp.finished
+
 		queue_free()
 
 func _on_magnet_range_body_entered(body: Node2D) -> void:
