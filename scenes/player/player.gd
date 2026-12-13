@@ -17,6 +17,15 @@ var glowStickScene:PackedScene = preload("res://scenes/items/glowStick/glow_stic
 
 @export var glow_sticks: Node2D
 
+#tool pose================================================
+#holding left click: torso shows "mining" (hands forward, last frame of Scuba_Diver_Torso.png) and the tool shows
+#otherwise: tool hidden, normal swimming
+const MINING_ANIM := &"mining"
+const SWIM_ANIM := &"swiming"
+@onready var body: AnimatedSprite2D = $body
+@onready var tool_holders: Array[Node2D] = [$Tool, $SpawnPoints]  #equipped tools are spawned in here
+var using_tool := false
+
 #depth================================================
 const TILE_SIZE := 32.0
 var start_y := 0.0
@@ -27,6 +36,8 @@ func _ready() -> void:
 	Global.player = self
 	start_y = global_position.y
 	start_depth = Global.depthLevel
+	for holder in tool_holders:
+		holder.visible = false
 
 
 func _physics_process(delta: float) -> void:
@@ -44,6 +55,19 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("throw"):
 		throwGlowstick()
 	Inventory.oxygen -= delta
+	update_tool_pose()
+
+
+#only does something when you start or stop holding click
+func update_tool_pose() -> void:
+	var mining := is_clicking()
+	if mining == using_tool:
+		return
+	using_tool = mining
+
+	for holder in tool_holders:
+		holder.visible = mining
+	body.play(MINING_ANIM if mining else SWIM_ANIM)
 
 	
 

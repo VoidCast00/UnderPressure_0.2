@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://pwn3tnx03eod"]
 
 [ext_resource type="Script" uid="uid://bg6b5qyafbjjj" path="res://scenes/tools/cutter/cutter.gd" id="1_rvi6d"]
-[ext_resource type="Texture2D" uid="uid://cgmu1yjly6vlx" path="res://scenes/tools/cutter/PowerCutter_Icon.png" id="2_6c1hc"]
+[ext_resource type="Texture2D" uid="uid://c6ukpqoljvnyf" path="res://scenes/tools/cutter/Cutter_Tool.png" id="2_6c1hc"]
 [ext_resource type="AudioStream" uid="uid://dtmnak6ijcodu" path="res://assets/audio/sfx/tools/drill_cutter.mp3" id="3_6c1hc"]
 
 [node name="Cutter" type="Node2D" unique_id=618228298 node_paths=PackedStringArray("cuttingSound", "ray_cast")]
@@ -11,7 +11,7 @@ ray_cast = NodePath("RayCast2D")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=208811733]
 position = Vector2(0, 1)
-target_position = Vector2(0, -15)
+target_position = Vector2(0, -16)
 collision_mask = 4
 hit_from_inside = true
 

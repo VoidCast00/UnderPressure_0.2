@@ -12,6 +12,7 @@ signal stopped
 signal broke(cell: Vector2i, ore: String, global_pos: Vector2)
 
 const DRILL_SLOWDOWN := 1.25  #drill mines almost everything, but slower
+const WRONG_TOOL_BUS := &"WrongTool"  #muffled bus (low-pass) for when the tool can't mine the block
 
 @export var cave: CaveManager
 @export var items: Node2D  #dropped ores go here
@@ -47,6 +48,21 @@ func mining_duration(ore: String) -> float:
 	if Tools.currentTool == Tools.MINING_TOOL.DRILL:
 		duration *= DRILL_SLOWDOWN
 	return duration
+
+
+#wrong tool = the tool's own sound goes muffled (the tools call this every frame they mine)
+#muffle_hz: everything above this gets cut, every tool passes its own (laser is high, drill is low)
+#(the sound's normal bus is remembered the first time, so it goes back after)
+func apply_tool_sound(sound: AudioStreamPlayer, muffle_hz: float) -> void:
+	if not sound.has_meta("normal_bus"):
+		sound.set_meta("normal_bus", sound.bus)
+	if is_mining_correct_tool:
+		sound.bus = sound.get_meta("normal_bus")
+		return
+	var bus := AudioServer.get_bus_index(WRONG_TOOL_BUS)
+	var filter := AudioServer.get_bus_effect(bus, 0) as AudioEffectLowPassFilter
+	filter.cutoff_hz = muffle_hz
+	sound.bus = WRONG_TOOL_BUS
 
 
 #start (or keep) mining the block at this global position

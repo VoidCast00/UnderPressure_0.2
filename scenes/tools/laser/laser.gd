@@ -8,6 +8,8 @@ var is_lasering := false
 @export var laserLine: Line2D
 @export var ray_cast: RayCast2D
 
+const WRONG_TOOL_MUFFLE_HZ := 6000.0  #wrong tool: sound above this is cut (laser sound is high (around 8000 Hz))
+
 const LASER_LENGTH := 200.0
 const CELL_HIT_RANGE := 60.0
 var mining_pos:Vector2
@@ -45,6 +47,7 @@ func mine(_delta: float) -> void:
 		LaserSound.play()
 
 	Global.mining_manager.startMining(hit - ray_cast.get_collision_normal() )
+	Global.mining_manager.apply_tool_sound(LaserSound, WRONG_TOOL_MUFFLE_HZ)  #muffled when it's the wrong tool
 
 
 #returns hit point on the cave, or null
@@ -74,6 +77,6 @@ func get_laser_hit():
 func show_laser(target: Vector2) -> void:
 	laserLine.show()
 	laserLine.points = PackedVector2Array([
-		laserLine.to_local(global_position),
+		laserLine.to_local($Marker2D.global_position),
 		laserLine.to_local(target)
 	])

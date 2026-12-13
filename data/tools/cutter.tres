@@ -10,5 +10,5 @@ toolName = "Cutter"
 icon = ExtResource("1_ctrug")
 tool = ExtResource("3_aj4l0")
 toolType = 2
-spawnPoint = "DrillSP"
+spawnPoint = "CutterSP"
 metadata/_custom_type_script = "uid://c35sfgo475clm"

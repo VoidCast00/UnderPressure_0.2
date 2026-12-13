@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1vaov1nj4ius" path="res://scenes/tools/laser/laser.gd" id="1_0kheo"]
 [ext_resource type="AudioStream" uid="uid://brhghwo45pwr7" path="res://assets/audio/sfx/tools/laser.mp3" id="2_j8ec3"]
-[ext_resource type="Texture2D" uid="uid://bfupoqmv4tm04" path="res://scenes/tools/laser/Laser_Icon.png" id="2_kfde8"]
+[ext_resource type="Texture2D" uid="uid://dqj6g0dwkffbm" path="res://scenes/tools/laser/Laser_Tool.png" id="2_kfde8"]
 
 [sub_resource type="Curve" id="Curve_kfde8"]
 _data = [Vector2(0, 0.32584274), 0.0, 0.0, 0, 0, Vector2(1, 0.5842697), 0.0, 0.0, 0, 0]
@@ -32,6 +32,10 @@ bus = &"SFX"
 
 [node name="Laser" type="Line2D" parent="." unique_id=1959951439]
 z_index = -1
+position = Vector2(-1, -6)
 width_curve = SubResource("Curve_kfde8")
 gradient = SubResource("Gradient_bx1b7")
 texture_mode = 1
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=412105045]
+position = Vector2(-1, -5)

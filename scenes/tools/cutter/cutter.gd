@@ -7,6 +7,8 @@ var is_Cutting := false
 @export var cuttingSound: AudioStreamPlayer
 @export var ray_cast: RayCast2D
 
+const WRONG_TOOL_MUFFLE_HZ := 400.0  #wrong tool: sound above this is cut (same sound as the drill)
+
 
 var mining_pos:Vector2
 var mining_pos_last_frame:Vector2
@@ -40,6 +42,7 @@ func mine(_delta: float) -> void:
 		cuttingSound.play()
 
 	Global.mining_manager.startMining(hit - ray_cast.get_collision_normal() )
+	Global.mining_manager.apply_tool_sound(cuttingSound, WRONG_TOOL_MUFFLE_HZ)  #muffled when it's the wrong tool
 
 
 func get_cutter_hit():
