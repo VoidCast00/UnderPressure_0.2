@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://o3mwib2gi3tx"]
+
+[ext_resource type="Script" uid="uid://d2i2f0ujiclj5" path="res://scenes/ui/equip_tools_ui/equip_tools_ui.gd" id="1_dp4mb"]
+
+[node name="EquipToolsUI" type="Control" unique_id=2139904491 node_paths=PackedStringArray("container", "owned_tools")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dp4mb")
+container = NodePath("hotBar")
+owned_tools = NodePath("ownedTools")
+
+[node name="hotBar" type="HBoxContainer" parent="." unique_id=1939946021]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="ownedTools" type="HBoxContainer" parent="." unique_id=599476211]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0

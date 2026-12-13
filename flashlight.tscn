@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dnlveuyffi7ih"]
+
+[node name="Flashlight" type="Node2D" unique_id=1062310133]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=234203182]

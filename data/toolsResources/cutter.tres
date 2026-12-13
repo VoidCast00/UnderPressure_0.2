@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ToolsData" format=3 uid="uid://chkwtnj43kort"]
+
+[ext_resource type="Texture2D" uid="uid://cgmu1yjly6vlx" path="res://scenes/drill/PowerCutter_Icon.png" id="1_ctrug"]
+[ext_resource type="Script" uid="uid://c35sfgo475clm" path="res://data/toolsResources/ToolsData.gd" id="1_ffqbx"]
+[ext_resource type="PackedScene" uid="uid://pwn3tnx03eod" path="res://scenes/cutter/cutter.tscn" id="3_aj4l0"]
+
+[resource]
+script = ExtResource("1_ffqbx")
+toolName = "Cutter"
+icon = ExtResource("1_ctrug")
+tool = ExtResource("3_aj4l0")
+toolType = 2
+spawnPoint = "DrillSP"
+metadata/_custom_type_script = "uid://c35sfgo475clm"

@@ -8,6 +8,13 @@ enum MINING_TOOL{
 	DRILL,
 	CUTTER,
 }
+var ownedTools: Array[ToolsData] = []
+
+var slotCount := 3
+var tools: Array[ToolsData] = []
+
+
+
 var currentTool:= MINING_TOOL.LASER:
 	set(new):
 		currentTool = new;
@@ -49,6 +56,8 @@ var items: Dictionary = {}
 func _ready() -> void:
 	#here and not above, Upgrades doesnt exist yet when variables are created
 	oxygen = oxygenTankSize
+	for path in ["res://data/toolsResources/laser.tres", "res://data/toolsResources/cutter.tres", "res://data/toolsResources/drill.tres"]:
+		ownedTools.append(load(path))
 
 #add (only what fits)
 func add(item: String, amount: float) -> void:

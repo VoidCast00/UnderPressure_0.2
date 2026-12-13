@@ -12,7 +12,7 @@ extends Node
 
 @export_category("Fog")
 @export var fog_density_top := 0.08    #see-through at the surface
-@export var fog_density_bottom := 0.35 #thickest at the bottom
+@export var fog_density_bottom := 0.5 #thickest at the bottom
 @export var fog_color := Color(0.35, 0.55, 0.6)
 @export var fog_darken := 0.5          #how much the fog color darkens at the bottom
 
