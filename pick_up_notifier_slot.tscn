@@ -16,7 +16,9 @@ corner_radius_bottom_left = 8
 expand_margin_bottom = -6.0
 
 [node name="PickUpNotifierSlot" type="PanelContainer" unique_id=1025051337 node_paths=PackedStringArray("textureRect", "amount", "nameLabel")]
-custom_minimum_size = Vector2(220, 0)
+custom_minimum_size = Vector2(270, 0)
+offset_right = 270.0
+offset_bottom = 58.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
 script = ExtResource("1_swir0")
@@ -31,7 +33,7 @@ mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="Texture" type="TextureRect" parent="HBoxContainer" unique_id=1988360134]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -43,7 +45,7 @@ stretch_mode = 5
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 22
 text = "Gold"
 
 [node name="Amount" type="Label" parent="HBoxContainer" unique_id=312710508]
@@ -51,6 +53,6 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 25
 text = "x10"
 horizontal_alignment = 2

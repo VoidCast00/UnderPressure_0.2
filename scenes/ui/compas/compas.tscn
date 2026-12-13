@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cmyb4syjojkt4" path="res://scenes/ui/compas/compas.gd" id="1_gn08d"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gn08d"]
+
 [sub_resource type="Gradient" id="Gradient_bf5yu"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.029166667, 0.6875, 0.7416667)
@@ -25,20 +27,15 @@ interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.5)
 colors = PackedColorArray(0, 0, 0, 1, 1, 0, 0, 1)
 
-[node name="Compas" type="Control" unique_id=241281353]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Compas" type="PanelContainer" unique_id=559227792]
+offset_right = 200.0
+offset_bottom = 200.0
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_gn08d")
 script = ExtResource("1_gn08d")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=915101275]
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 200.0
+layout_mode = 2
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_fxuej")
 

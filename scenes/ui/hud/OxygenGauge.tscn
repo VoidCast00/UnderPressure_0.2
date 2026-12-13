@@ -5,17 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://gs0bkylpk0o" path="res://scenes/ui/hud/o2_tank_fill.png" id="3_fill"]
 
 [node name="OxygenGauge" type="TextureProgressBar" unique_id=907005667]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 852.0
-offset_top = -205.0
-offset_right = 900.0
-offset_bottom = -109.0
-grow_horizontal = 2
-grow_vertical = 0
+offset_right = 48.0
+offset_bottom = 96.0
 scale = Vector2(2, 2)
 value = 100.0
 fill_mode = 3
@@ -29,7 +20,6 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)

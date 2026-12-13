@@ -12,15 +12,12 @@ const MINING_TIMES := {
 	"lapis": 0.8,
 	"magmarine": 0.9,
 	"gold": 1.0,
-	"amethyst": 0.9,
+	"amethyst": 0.4,
 	"fluorite": 1.1,
-	"ruby": 1.5,
+	"ruby": 0.7,
 	"platinum": 2.0,
 	"osmium": 2.7,
 }
-
-#@todo UGPRADE FOR DRILL !!!!!!!!
-const DRILL_MINING_TIMES := 0.5
 
 #if something can be mined by laser automaticly by drill too 
 const ORE_CORRECT_MININGTYPE := {
@@ -123,17 +120,21 @@ func _process(delta: float) -> void:
 	if not is_mining:
 		return
 	
-	if Inventory.currentTool == ORE_CORRECT_MININGTYPE.get(mining_type):
+	if !is_mining_correct_tool:
 		return
 		
 	mining_timer += delta
-	var duration: float = MINING_TIMES.get(mining_type, 1.0) / Upgrades.mining_speed()
+	var duration: float;
+	if Inventory.currentTool == Inventory.MINING_TOOL.DRILL:
+		duration = MINING_TIMES.get(mining_type, 1.0) / Upgrades.mining_speed() * 1.25
+		
+	else:
+		duration = MINING_TIMES.get(mining_type, 1.0) / Upgrades.mining_speed()
 
 	#crack stage from mining progress
 	var stage := mini(int(mining_timer / duration * crack_textures.size()), crack_textures.size() - 1)
 	crack.texture = crack_textures[stage]
-	if Inventory.currentTool == Inventory.MINING_TOOL.DRILL:
-		duration = DRILL_MINING_TIMES
+	
 	if mining_timer < duration:
 		return
 
@@ -185,9 +186,20 @@ func startMining(global_pos: Vector2) -> void:
 
 	#right tool = big sparks, wrong tool = small dust (block won't break)
 	#(swapped on purpose: players read the big sparks as "this is working")
-	is_mining_correct_tool = ORE_CORRECT_MININGTYPE.get(mining_type) == Inventory.currentTool
+	is_mining_correct_tool = can_mine(mining_type, Inventory.currentTool)
 	miningParticle.emitting = not is_mining_correct_tool
 	wrongToolMiningParticle.emitting = is_mining_correct_tool
+
+
+#drill: everything except crystals
+#laser: only what ORE_CORRECT_MININGTYPE gives to the laser
+#cutter: only what ORE_CORRECT_MININGTYPE gives to the cutter
+func can_mine(type: String, tool: Inventory.MINING_TOOL) -> bool:
+	match tool:
+		Inventory.MINING_TOOL.DRILL:
+			return not type in CaveManager.CRYSTALS
+		_:
+			return ORE_CORRECT_MININGTYPE.get(type) == tool
 
 
 func stopMining() -> void:

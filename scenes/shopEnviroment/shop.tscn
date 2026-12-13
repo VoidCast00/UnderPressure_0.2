@@ -753,7 +753,7 @@ position_smoothing_speed = 10.0
 position = Vector2(-0.8333435, 0)
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_8iceo")
-animation = &"jump"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="Shop" type="Node2D" parent="." unique_id=1090378436 node_paths=PackedStringArray("press_e")]

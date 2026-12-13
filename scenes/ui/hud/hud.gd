@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var oxygen_gauge: OxygenGauge = $OxygenGauge
 @onready var cash: Label = $Cash
 @onready var low_o2_blur: ColorRect = $LowO2Blur
+@onready var label: Label = $Panel/Label
 
 
 func _process(_delta: float) -> void:
@@ -15,6 +16,7 @@ func _process(_delta: float) -> void:
 	var open := Input.is_action_pressed("inventory")
 	inventory_ui.visible = open
 	cash.visible = not open and not oxygen_gauge.visible #O2 tank only shows while diving -> no cash in the water
+	label.visible = oxygen_gauge.visible
 
 	#blur kicks in below 25% oxygen and is full strength when empty
 	var ratio := Inventory.oxygen / Inventory.oxygenTankSize

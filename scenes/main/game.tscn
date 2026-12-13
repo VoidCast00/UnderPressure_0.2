@@ -188,20 +188,22 @@ horizontal_alignment = 1
 [node name="toolsInventory" parent="UI/Hotbar" unique_id=307621819 instance=ExtResource("9_y58yt")]
 
 [node name="PopUpNotifier" parent="UI/Hotbar" unique_id=265910468 instance=ExtResource("10_kb4no")]
-mouse_filter = 2
 
 [node name="depth" type="CanvasLayer" parent="UI" unique_id=1469461902]
+visible = false
 
 [node name="DepthLabel" type="Label" parent="UI/depth" unique_id=247606273]
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -11.5
-offset_right = 133.0
-offset_bottom = 11.5
-grow_vertical = 2
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -47.0
+offset_top = 120.0
+offset_right = 56.0
+offset_bottom = 162.0
+grow_horizontal = 2
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 30
-text = "Depth level: 1000"
+text = "1000m"
 script = ExtResource("10_5j5yt")
 
 [node name="GameManager" type="Node" parent="." unique_id=1531804948 node_paths=PackedStringArray("sub_viewport", "main_menu", "pause", "oxygen_gauge", "depth", "loading", "lost_quota", "death", "shop_ui", "quota_ui", "tools_inventory", "depth_label", "game_manager")]
