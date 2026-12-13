@@ -18,7 +18,6 @@ label = NodePath("Label")
 texture_rect = NodePath("TextureRect")
 
 [node name="Panel" type="Panel" parent="." unique_id=1559642016]
-mouse_filter = 2
 show_behind_parent = true
 custom_minimum_size = Vector2(75, 75)
 layout_mode = 1
@@ -27,6 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8ex6o")
 
 [node name="Label" type="Label" parent="." unique_id=575347798]
@@ -37,12 +37,12 @@ theme_override_font_sizes/font_size = 20
 text = " 1"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2075898455]
-mouse_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5

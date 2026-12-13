@@ -1,9 +1,8 @@
 extends Control
 
-@export var tools: Array[ToolsData]
+
 @export var container: HBoxContainer
 var slotTscn:PackedScene = load("res://slot.tscn")
-var slotCount = 4
 var nodeSlots: Array[TextureButton] 
 var currentSlot = 0
 var currentSlotName
@@ -11,12 +10,13 @@ var equipped: Node #tool currently in the player's hand
 var equippedData: ToolsData
 
 func _ready() -> void:
-	for i in range(slotCount):
+	
+	for i in range(Inventory.slotCount):
 		var slot = slotTscn.instantiate()
 		slot.id = i + 1
-		var tool: ToolsData = tools[i] if i < tools.size() else null
+		var tool: ToolsData = Inventory.tools[i] if i < Inventory.tools.size() else null
 		if tool != null:
-			slot.texture = tools.get(i).icon
+			slot.texture = Global.tools.get(i).icon
 		slot.pressed.connect(func(): currentSlot = i) #click a slot to select it
 		container.add_child(slot)
 		nodeSlots.append(slot)
@@ -28,9 +28,9 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or not (event is InputEventMouseButton and event.pressed):
 		return
 	if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-		currentSlot = posmod(currentSlot + 1, slotCount)
+		currentSlot = posmod(currentSlot + 1, Inventory.slotCount)
 	elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
-		currentSlot = posmod(currentSlot - 1, slotCount)
+		currentSlot = posmod(currentSlot - 1, Inventory.slotCount)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -50,7 +50,7 @@ func equipTool() -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:
 		return #no player (shop / menu)
-	var data: ToolsData = tools[currentSlot] if currentSlot < tools.size() else null
+	var data: ToolsData = Global.tools[currentSlot] if currentSlot < Global.tools.size() else null
 	if data == null or data.tool == null:
 		return #empty slot, keep holding the old tool
 	if data == equippedData and is_instance_valid(equipped):
@@ -67,6 +67,6 @@ func equipTool() -> void:
 
 	
 func highlightSlot():
-	for i in range(slotCount):
+	for i in range(Inventory.slotCount):
 		nodeSlots[i].modulate = Color(0.5,0.5,0.5)
 	nodeSlots[currentSlot].modulate = Color(1.5,1.5,1.5)
