@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c504bi1omh3rr"]
 
 [ext_resource type="Script" uid="uid://bou2xfijera13" path="res://scenes/ui/gamePause/pause_ui.gd" id="1_r0d0h"]
-[ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/AnimatedButton/animated_button.gd" id="2_mytde"]
+[ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/components/animated_button/animated_button.gd" id="2_mytde"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3aygq"]
 bg_color = Color(0.2123048, 0.21230489, 0.21230471, 0.38039216)

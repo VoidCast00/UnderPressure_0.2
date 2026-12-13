@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ToolsData" format=3 uid="uid://cfn44r0blo3ab"]
+
+[ext_resource type="Script" uid="uid://c35sfgo475clm" path="res://scripts/resources/ToolsData.gd" id="1_a3m47"]
+[ext_resource type="Texture2D" uid="uid://bb77tm46brmwt" path="res://scenes/tools/drill/Drill_Icon.png" id="1_xd7v5"]
+[ext_resource type="PackedScene" uid="uid://chevpp33t2dv4" path="res://scenes/tools/drill/drill.tscn" id="3_na73e"]
+
+[resource]
+script = ExtResource("1_a3m47")
+toolName = "Drill"
+icon = ExtResource("1_xd7v5")
+tool = ExtResource("3_na73e")
+toolType = 1
+spawnPoint = "DrillSP"
+metadata/_custom_type_script = "uid://c35sfgo475clm"

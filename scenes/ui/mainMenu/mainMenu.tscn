@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b5n6ca2bcgsqr" path="res://assets/background/WaterMainMenuBC.png" id="2_dd8x0"]
 [ext_resource type="Shader" uid="uid://cbhfnhvqase1u" path="res://scenes/ui/mainMenu/mainMenuPerlinNoiseBC.gdshader" id="3_0stch"]
 [ext_resource type="AudioStream" uid="uid://by38ngk5om3hu" path="res://assets/audio/music/Utopia - mainMenuSoundtrack.mp3" id="3_tdf6f"]
-[ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/AnimatedButton/animated_button.gd" id="4_dd8x0"]
+[ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/components/animated_button/animated_button.gd" id="4_dd8x0"]
 [ext_resource type="Texture2D" uid="uid://c6fuu3uigptcs" path="res://assets/UnderPressure.png" id="6_0stch"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ofx7d"]

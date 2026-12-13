@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dm3smp37mlq81"]
 
 [ext_resource type="Script" uid="uid://biicdacx6ovr1" path="res://scenes/ui/quota/quota_ui.gd" id="1_w1oiu"]
-[ext_resource type="Theme" path="res://scenes/ui/shopMenu/shop_theme.tres" id="1_theme"]
-[ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/AnimatedButton/animated_button.gd" id="2_yw63d"]
-[ext_resource type="AudioStream" uid="uid://bn4bdbe4dyr4b" path="res://assets/audio/sfx/ui/qutaPayed.mp3" id="3_av8e4"]
+[ext_resource type="Theme" path="res://scenes/ui/shop/shop_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/components/animated_button/animated_button.gd" id="2_yw63d"]
+[ext_resource type="AudioStream" uid="uid://bn4bdbe4dyr4b" path="res://assets/audio/sfx/ui/quota_paid.mp3" id="3_av8e4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dim"]
 bg_color = Color(0, 0.02, 0.04, 0.55)

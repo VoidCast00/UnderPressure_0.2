@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://xirnvxdb1pai"]
+
+[ext_resource type="Script" path="res://scenes/drill/drill.gd" id="1_6i236"]
+[ext_resource type="Texture2D" path="res://scenes/drill/Drill_Tool.png" id="2_x3gae"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/toolsSonds/cuterr alebo si vyber co to je idk su rovnake .mp3" id="3_gygbu"]
+
+[node name="Drill" type="Node2D" unique_id=490146803 node_paths=PackedStringArray("drillSound", "ray_cast")]
+script = ExtResource("1_6i236")
+drillSound = NodePath("DrillSound")
+ray_cast = NodePath("RayCast2D")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1520232473]
+position = Vector2(0, 1)
+target_position = Vector2(0, -15)
+collision_mask = 4
+hit_from_inside = true
+
+[node name="Drill" type="Sprite2D" parent="." unique_id=1383284116]
+position = Vector2(0, -5)
+rotation = -1.5761449
+texture = ExtResource("2_x3gae")
+
+[node name="DrillSound" type="AudioStreamPlayer" parent="." unique_id=2077803170]
+stream = ExtResource("3_gygbu")
+volume_db = -5.0
+max_polyphony = 5
+bus = &"SFX"

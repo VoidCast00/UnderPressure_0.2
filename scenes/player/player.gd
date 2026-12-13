@@ -18,7 +18,6 @@ var glowStickScene:PackedScene = preload("res://scenes/items/glowStick/glow_stic
 @export var glow_sticks: Node2D
 
 #depth================================================
-@export var meters_per_tile := 1.0  #1 tile down = this many meters deeper
 const TILE_SIZE := 32.0
 var start_y := 0.0
 var start_depth := 0  #what the anchor slider was set to
@@ -38,7 +37,7 @@ func _physics_process(delta: float) -> void:
 #slider depth + how far below the start we are (going up lowers it, never below 0)
 func update_depth_level() -> void:
 	var tiles_down := (global_position.y - start_y) / TILE_SIZE
-	Global.depthLevel = maxi(start_depth + roundi(tiles_down * meters_per_tile), 0)
+	Global.depthLevel = maxi(start_depth + roundi(tiles_down * Global.meters_per_tile), 0)
 
 
 func _process(delta: float) -> void:

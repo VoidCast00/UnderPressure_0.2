@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="OreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/OreData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://scenes/items/oreItem/RubyOreItem.png" id="2_icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/rubyDestroy.mp3" id="3_sound"]
+
+[resource]
+script = ExtResource("1_script")
+id = "ruby"
+icon = ExtResource("2_icon")
+sell_price = 22
+mining_time = 0.7
+tool = 2
+is_crystal = true
+break_sound = ExtResource("3_sound")
+break_pitch = 1.0

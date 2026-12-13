@@ -1,28 +1,12 @@
 extends  Node
 
+#what you carry: materials, cash, oxygen
+#(tools and hotbar are in the Tools autoload, material data in Ores)
+
 signal changed(item: String, amount: float)
 signal oxygenDepleted
-signal toolChanged
-signal toolsChanged  #owned tools or hotbar slots changed
 signal cashChanged
-enum MINING_TOOL{
-	LASER,
-	DRILL,
-	CUTTER,
-}
-const START_TOOL := "res://data/toolsResources/laser.tres"
 
-var ownedTools: Array[ToolsData] = []
-
-var slotCount := 3
-var tools: Array[ToolsData] = []  #hotbar, one entry per slot (null = empty)
-
-
-
-var currentTool:= MINING_TOOL.LASER:
-	set(new):
-		currentTool = new;
-		toolChanged.emit()
 var cash:int = 0:
 	set(new_val):
 		cash = clamp(new_val, 0, INT64_MAX)
@@ -61,37 +45,6 @@ var items: Dictionary = {}
 func _ready() -> void:
 	#here and not above, Upgrades doesnt exist yet when variables are created
 	oxygen = oxygenTankSize
-	#start with the laser in slot 1, the rest is bought in the shop
-	tools.resize(slotCount)
-	add_tool(load(START_TOOL))
-
-
-#=== tools =====================================================================
-
-#own a new tool and put it in the first free hotbar slot
-func add_tool(tool: ToolsData) -> void:
-	if tool in ownedTools:
-		return
-	ownedTools.append(tool)
-	if not equip_tool(tool):
-		toolsChanged.emit()
-
-
-#put an owned tool in the first free hotbar slot (false = already there or no space)
-func equip_tool(tool: ToolsData) -> bool:
-	if tool in tools:
-		return false
-	var free := tools.find(null)
-	if free == -1:
-		return false
-	tools[free] = tool
-	toolsChanged.emit()
-	return true
-
-
-func unequip_slot(slot: int) -> void:
-	tools[slot] = null
-	toolsChanged.emit()
 
 
 #=== items =====================================================================

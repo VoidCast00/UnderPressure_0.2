@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://bsn56hdwglur4"]
+[gd_scene format=3 uid="uid://da66obd42hme1"]
 
-[ext_resource type="Script" uid="uid://dkbsxfvkmx1ui" path="res://pick_up_notifier_slot.gd" id="1_swir0"]
+[ext_resource type="Script" path="res://pick_up_notifier_slot.gd" id="1_swir0"]
 [ext_resource type="Texture2D" uid="uid://dqk0wt0m1j2po" path="res://scenes/items/oreItem/GoldOreItem.png" id="2_l3stj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]

@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://cbpqpcjda2a8k"]
+[gd_scene format=3 uid="uid://cgankpbwi2ul4"]
 
-[ext_resource type="Script" uid="uid://vse86tykv3ys" path="res://pop_up_notifier_list.gd" id="1_50lwu"]
-[ext_resource type="PackedScene" uid="uid://bsn56hdwglur4" path="res://pick_up_notifier_slot.tscn" id="2_5jbh4"]
+[ext_resource type="Script" path="res://pop_up_notifier_list.gd" id="1_50lwu"]
+[ext_resource type="PackedScene" path="res://pick_up_notifier_slot.tscn" id="2_5jbh4"]
 
 [node name="PopUpNotifier" type="Control" unique_id=265910468 node_paths=PackedStringArray("v_box_container")]
 layout_mode = 3

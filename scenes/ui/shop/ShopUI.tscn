@@ -1,0 +1,293 @@
+[gd_scene format=3 uid="uid://cgl2trpwxfw1n"]
+
+[ext_resource type="Script" uid="uid://belg2q2hjeqgx" path="res://scenes/ui/shop/shop_ui.gd" id="1_0klhv"]
+[ext_resource type="Theme" path="res://scenes/ui/shop/shop_theme.tres" id="1_theme"]
+[ext_resource type="PackedScene" uid="uid://tbdgcsql6byc" path="res://scenes/ui/shop/upgrade.tscn" id="2_8xlin"]
+[ext_resource type="PackedScene" uid="uid://chaugulbspsm5" path="res://scenes/ui/shop/materialSellPoint.tscn" id="3_lfxmd"]
+[ext_resource type="PackedScene" uid="uid://cy35m2h8a8vnb" path="res://scenes/ui/shop/itemToBuy.tscn" id="4_4xbvx"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop/toolCard.tscn" id="4_card"]
+[ext_resource type="PackedScene" uid="uid://dqxju0u6dp1vg" path="res://scenes/ui/shop/itemSellInfo.tscn" id="5_8xlin"]
+[ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/components/animated_button/animated_button.gd" id="5_rvieu"]
+[ext_resource type="PackedScene" uid="uid://o3mwib2gi3tx" path="res://scenes/ui/shop/equip_tools_ui.tscn" id="6_equip"]
+[ext_resource type="AudioStream" uid="uid://b64lanlllj0he" path="res://assets/audio/sfx/ui/sellAllButton.mp3" id="7_lfxmd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dim"]
+bg_color = Color(0, 0.02, 0.04, 0.55)
+
+[sub_resource type="SystemFont" id="SystemFont_8f7lt"]
+subpixel_positioning = 0
+
+[sub_resource type="FontVariation" id="FontVariation_afst3"]
+base_font = SubResource("SystemFont_8f7lt")
+variation_embolden = 2.0
+variation_transform = Transform2D(1.11, 0, -0.25, 1.57, 0, 0)
+
+[node name="ShopUI" type="Control" unique_id=1585925505]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("1_0klhv")
+UPGRADE_OBJECT = ExtResource("2_8xlin")
+sellMaterialScene = ExtResource("3_lfxmd")
+BuyItem = ExtResource("4_4xbvx")
+toolCard = ExtResource("4_card")
+detailedSellItem = ExtResource("5_8xlin")
+
+[node name="Dim" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dim")
+
+[node name="Frame" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -580.0
+offset_top = -380.0
+offset_right = 580.0
+offset_bottom = 380.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ShopFrame"
+
+[node name="VBox" type="VBoxContainer" parent="Frame"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Frame/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Back" type="Button" parent="Frame/VBox/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "< Back"
+script = ExtResource("5_rvieu")
+
+[node name="Title" type="Label" parent="Frame/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TitleLabel"
+text = "Shop"
+vertical_alignment = 1
+
+[node name="CashLabel" type="Label" parent="Frame/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CashLabel"
+text = "0$"
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Frame/VBox"]
+layout_mode = 2
+
+[node name="Pages" type="MarginContainer" parent="Frame/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Home" type="HBoxContainer" parent="Frame/VBox/Pages"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="UpgradesButton" type="Button" parent="Frame/VBox/Pages/Home"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 300)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"BigButton"
+text = "Upgrades"
+script = ExtResource("5_rvieu")
+hover_scale = Vector2(1.04, 1.04)
+
+[node name="ItemsButton" type="Button" parent="Frame/VBox/Pages/Home"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 300)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"BigButton"
+text = "Items & Tools"
+script = ExtResource("5_rvieu")
+hover_scale = Vector2(1.04, 1.04)
+
+[node name="SellButton" type="Button" parent="Frame/VBox/Pages/Home"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 300)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"BigButton"
+text = "Sell"
+script = ExtResource("5_rvieu")
+hover_scale = Vector2(1.04, 1.04)
+
+[node name="Upgrades" type="ScrollContainer" parent="Frame/VBox/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="UpgradesList" type="VBoxContainer" parent="Frame/VBox/Pages/Upgrades"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Items" type="ScrollContainer" parent="Frame/VBox/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBox" type="VBoxContainer" parent="Frame/VBox/Pages/Items"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="ToolsHeader" type="HBoxContainer" parent="Frame/VBox/Pages/Items/VBox"]
+layout_mode = 2
+
+[node name="ToolsLabel" type="Label" parent="Frame/VBox/Pages/Items/VBox/ToolsHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SectionLabel"
+text = "Tools"
+vertical_alignment = 1
+
+[node name="EquipmentButton" type="Button" parent="Frame/VBox/Pages/Items/VBox/ToolsHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 46)
+layout_mode = 2
+text = "Equipment"
+script = ExtResource("5_rvieu")
+
+[node name="ToolCards" type="HBoxContainer" parent="Frame/VBox/Pages/Items/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Spacer" type="Control" parent="Frame/VBox/Pages/Items/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="ItemsLabel" type="Label" parent="Frame/VBox/Pages/Items/VBox"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "Items"
+
+[node name="ItemsList" type="VBoxContainer" parent="Frame/VBox/Pages/Items/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Equipment" parent="Frame/VBox/Pages" instance=ExtResource("6_equip")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Sell" type="HBoxContainer" parent="Frame/VBox/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Left" type="VBoxContainer" parent="Frame/VBox/Pages/Sell"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="NothingToSell" type="Label" parent="Frame/VBox/Pages/Sell/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"DimLabel"
+theme_override_font_sizes/font_size = 22
+text = "nothing to sell"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Frame/VBox/Pages/Sell/Left"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SellItemList" type="VBoxContainer" parent="Frame/VBox/Pages/Sell/Left/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SellAllRow" type="HBoxContainer" parent="Frame/VBox/Pages/Sell/Left"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SellTotal" type="Label" parent="Frame/VBox/Pages/Sell/Left/SellAllRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CashLabel"
+theme_override_font_sizes/font_size = 24
+text = "total 0$"
+vertical_alignment = 1
+
+[node name="SellAll" type="Button" parent="Frame/VBox/Pages/Sell/Left/SellAllRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Sell all"
+script = ExtResource("5_rvieu")
+
+[node name="Detail" type="PanelContainer" parent="Frame/VBox/Pages/Sell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_type_variation = &"Card"
+
+[node name="DetailPlaceholder" type="Label" parent="Frame/VBox/Pages/Sell/Detail"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+theme_override_font_sizes/font_size = 18
+text = "pick an item"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SellAllSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_lfxmd")
+
+[node name="MoneyParticle" type="RigidBody2D" parent="." unique_id=1485607575]
+visible = false
+position = Vector2(921.715, 510)
+collision_layer = 0
+collision_mask = 0
+freeze = true
+
+[node name="Cash" type="Label" parent="MoneyParticle" unique_id=245706442]
+offset_right = 39.0
+offset_bottom = 23.0
+scale = Vector2(6, 6)
+theme_override_colors/font_color = Color(0.39250132, 0.68153924, 0.19562408, 1)
+theme_override_colors/font_shadow_color = Color(0.23608004, 0.39, 0.1404, 0.92156863)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = -7
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = SubResource("FontVariation_afst3")
+theme_override_font_sizes/font_size = 8
+text = "100$"

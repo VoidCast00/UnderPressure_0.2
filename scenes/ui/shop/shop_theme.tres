@@ -1,0 +1,137 @@
+[gd_resource type="Theme" format=3 uid="uid://dwy8o05jbcfmf"]
+
+[sub_resource type="StyleBoxFlat" id="btn_disabled"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.13, 0.17, 0.2, 1)
+border_width_bottom = 4
+border_color = Color(0.09, 0.11, 0.13, 1)
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="btn_hover"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.31, 0.48, 0.49, 1)
+border_width_bottom = 4
+border_color = Color(0.13, 0.22, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="btn_normal"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.25882354, 0.40784314, 0.41960785, 1)
+border_width_bottom = 4
+border_color = Color(0.13, 0.22, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="btn_pressed"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0.2, 0.32, 0.33, 1)
+border_width_top = 4
+border_color = Color(0.13, 0.22, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="card"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.08, 0.115, 0.15, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.18, 0.22, 1)
+
+[sub_resource type="StyleBoxLine" id="separator"]
+color = Color(0.16, 0.26, 0.28, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxFlat" id="bar_bg"]
+bg_color = Color(0.08, 0.115, 0.15, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.16, 0.26, 0.28, 1)
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+bg_color = Color(0.86, 0.68, 0.32, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.16, 0.26, 0.28, 1)
+
+[sub_resource type="StyleBoxFlat" id="frame"]
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.045, 0.07, 0.1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.16, 0.26, 0.28, 1)
+
+[sub_resource type="StyleBoxFlat" id="scroll_grab"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.25882354, 0.40784314, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="scroll_bg"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.08, 0.115, 0.15, 1)
+
+[resource]
+default_font_size = 20
+BigButton/base_type = &"Button"
+BigButton/font_sizes/font_size = 40
+Button/colors/font_color = Color(0.73783386, 0.66585124, 0.6433071, 1)
+Button/colors/font_disabled_color = Color(0.42, 0.45, 0.47, 1)
+Button/colors/font_focus_color = Color(0.73783386, 0.66585124, 0.6433071, 1)
+Button/colors/font_hover_color = Color(0.9, 0.85, 0.82, 1)
+Button/colors/font_hover_pressed_color = Color(0.73783386, 0.66585124, 0.6433071, 1)
+Button/colors/font_pressed_color = Color(0.73783386, 0.66585124, 0.6433071, 1)
+Button/styles/disabled = SubResource("btn_disabled")
+Button/styles/focus = SubResource("empty")
+Button/styles/hover = SubResource("btn_hover")
+Button/styles/normal = SubResource("btn_normal")
+Button/styles/pressed = SubResource("btn_pressed")
+Card/base_type = &"PanelContainer"
+Card/styles/panel = SubResource("card")
+CashLabel/base_type = &"Label"
+CashLabel/colors/font_color = Color(0.86, 0.68, 0.32, 1)
+CashLabel/font_sizes/font_size = 30
+DimLabel/base_type = &"Label"
+DimLabel/colors/font_color = Color(0.55, 0.6, 0.62, 1)
+DimLabel/font_sizes/font_size = 16
+HSeparator/constants/separation = 4
+HSeparator/styles/separator = SubResource("separator")
+Label/colors/font_color = Color(0.88, 0.86, 0.82, 1)
+PriceLabel/base_type = &"Label"
+PriceLabel/colors/font_color = Color(0.86, 0.68, 0.32, 1)
+PriceLabel/font_sizes/font_size = 20
+ProgressBar/styles/background = SubResource("bar_bg")
+ProgressBar/styles/fill = SubResource("bar_fill")
+SectionLabel/base_type = &"Label"
+SectionLabel/colors/font_color = Color(0.73783386, 0.66585124, 0.6433071, 1)
+SectionLabel/font_sizes/font_size = 26
+ShopFrame/base_type = &"PanelContainer"
+ShopFrame/styles/panel = SubResource("frame")
+TitleLabel/base_type = &"Label"
+TitleLabel/colors/font_color = Color(0.73783386, 0.66585124, 0.6433071, 1)
+TitleLabel/font_sizes/font_size = 36
+VScrollBar/styles/grabber = SubResource("scroll_grab")
+VScrollBar/styles/grabber_highlight = SubResource("scroll_grab")
+VScrollBar/styles/grabber_pressed = SubResource("scroll_grab")
+VScrollBar/styles/scroll = SubResource("scroll_bg")
