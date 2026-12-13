@@ -70,6 +70,13 @@ const Items := {
 	}
 }
 
+#tools sold in the shop (Items & Tools page), what they mine comes from MiningBlocksManager.can_mine
+const TOOLS := {
+	"laser": {"cost": 0, "path": "res://data/toolsResources/laser.tres"},
+	"drill": {"cost": 300, "path": "res://data/toolsResources/drill.tres"},
+	"cutter": {"cost": 500, "path": "res://data/toolsResources/cutter.tres"},
+}
+
 #id -> level
 var upgradeItems := {}
 
@@ -105,6 +112,30 @@ func buy(id: String) -> bool:
 		"None_DeadLine":
 			Global.deadline += 1
 
+	bought.emit(id)
+	return true
+
+
+#=== tools =====================================================================
+
+func tool_data(id: String) -> ToolsData:
+	return load(TOOLS[id]["path"])
+
+
+func owns_tool(id: String) -> bool:
+	return tool_data(id) in Inventory.ownedTools
+
+
+func can_buy_tool(id: String) -> bool:
+	return not owns_tool(id) and Inventory.cash >= TOOLS[id]["cost"]
+
+
+func buy_tool(id: String) -> bool:
+	if not can_buy_tool(id):
+		return false
+
+	Inventory.cash -= TOOLS[id]["cost"]
+	Inventory.add_tool(tool_data(id))
 	bought.emit(id)
 	return true
 

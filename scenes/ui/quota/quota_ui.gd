@@ -2,11 +2,15 @@ extends Control
 
 #pay the quota with cash (the paying itself is in Global.pay_quota)
 
-@export var label: Label
-@onready var max_button: AnimatedButton = $HBoxContainer/Max
-@onready var pay_100: AnimatedButton = $"HBoxContainer/100"
-@onready var pay_50: AnimatedButton = $"HBoxContainer/50"
+@export var label: Label  #big "x$ left" text
 @export var quota_payed: AudioStreamPlayer
+@onready var max_button: AnimatedButton = $Frame/VBox/HBoxContainer/Max
+@onready var pay_100: AnimatedButton = $"Frame/VBox/HBoxContainer/100"
+@onready var pay_50: AnimatedButton = $"Frame/VBox/HBoxContainer/50"
+@onready var cash: Label = %Cash
+@onready var bar: ProgressBar = %Bar
+@onready var paid: Label = %Paid
+@onready var days: Label = %Days
 
 
 func _ready() -> void:
@@ -16,10 +20,26 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if Global.quota_left() <= 0:
-		label.text = "Quota was payed (but not for long...)"
+	var left := Global.quota_left()
+	label.text = "paid (not for long)" if left <= 0 else "%d$ left" % left
+	cash.text = "%d$" % Inventory.cash
+
+	bar.max_value = Global.quota
+	bar.value = Global.quotaCompletedAmount
+	paid.text = "paid %d / %d$" % [Global.quotaCompletedAmount, Global.quota]
+
+	var days_left := Global.deadline - Global.day
+	if days_left <= 0:
+		days.text = "last day"
+	elif days_left == 1:
+		days.text = "1 day left"
 	else:
-		label.text = "Quota: %d" % Global.quota_left()
+		days.text = "%d days left" % days_left
+
+	pay_50.disabled = left <= 0 or Inventory.cash < 50
+	pay_100.disabled = left <= 0 or Inventory.cash < 100
+	max_button.disabled = left <= 0 or Inventory.cash <= 0
+
 	if Global.canPlayQoutaSound == true:
 		quota_payed.play()
 		Global.canPlayQoutaSound = false

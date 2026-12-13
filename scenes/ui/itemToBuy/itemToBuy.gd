@@ -13,7 +13,7 @@ func _ready() -> void:
 	sellButton.pressed.connect(pay)
 	name1.text = str(itemName)
 	desc.text = str(description)
-	sellButton.text = "Buy: cost " + str(sellAmount)
+	sellButton.text = "Buy %d$" % sellAmount
 	
 func pay():
 	if(Inventory.cash - sellAmount >= 0):

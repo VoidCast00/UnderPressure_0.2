@@ -14,14 +14,20 @@ func _ready() -> void:
 	for i in range(Inventory.slotCount):
 		var slot = slotTscn.instantiate()
 		slot.id = i + 1
-		var tool: ToolsData = Inventory.tools[i] if i < Inventory.tools.size() else null
-		if tool != null:
-			slot.texture = Global.tools.get(i).icon
 		slot.pressed.connect(func(): currentSlot = i) #click a slot to select it
 		container.add_child(slot)
 		nodeSlots.append(slot)
-	
+
+	Inventory.toolsChanged.connect(refreshIcons) #bought / moved in the shop
+	refreshIcons()
 	highlightSlot()
+
+
+func refreshIcons() -> void:
+	for i in range(Inventory.slotCount):
+		var tool: ToolsData = Inventory.tools[i] if i < Inventory.tools.size() else null
+		nodeSlots[i].texture = tool.icon if tool else null
+		nodeSlots[i].updateStats()
 
 #scroll wheel cycles through the slots (wraps around)
 func _input(event: InputEvent) -> void:
@@ -50,7 +56,7 @@ func equipTool() -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:
 		return #no player (shop / menu)
-	var data: ToolsData = Global.tools[currentSlot] if currentSlot < Global.tools.size() else null
+	var data: ToolsData = Inventory.tools[currentSlot] if currentSlot < Inventory.tools.size() else null
 	if data == null or data.tool == null:
 		return #empty slot, keep holding the old tool
 	if data == equippedData and is_instance_valid(equipped):

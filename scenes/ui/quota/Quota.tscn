@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://dm3smp37mlq81"]
 
 [ext_resource type="Script" uid="uid://biicdacx6ovr1" path="res://scenes/ui/quota/quota_ui.gd" id="1_w1oiu"]
+[ext_resource type="Theme" path="res://scenes/ui/shopMenu/shop_theme.tres" id="1_theme"]
 [ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/AnimatedButton/animated_button.gd" id="2_yw63d"]
 [ext_resource type="AudioStream" uid="uid://bn4bdbe4dyr4b" path="res://assets/audio/sfx/ui/qutaPayed.mp3" id="3_av8e4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dim"]
+bg_color = Color(0, 0.02, 0.04, 0.55)
 
 [node name="Quota" type="Control" unique_id=95708323 node_paths=PackedStringArray("label", "quota_payed")]
 layout_mode = 3
@@ -11,53 +15,121 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_theme")
 script = ExtResource("1_w1oiu")
-label = NodePath("Label")
+label = NodePath("Frame/VBox/Left")
 quota_payed = NodePath("QuotaPayed")
 
-[node name="Label" type="Label" parent="." unique_id=1720607076]
+[node name="Dim" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dim")
+
+[node name="Frame" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -290.0
-offset_top = -153.0
-offset_right = 314.0
-offset_bottom = 59.5
+offset_left = -400.0
+offset_top = -260.0
+offset_right = 400.0
+offset_bottom = 260.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 100
-text = "Quota:"
+theme_type_variation = &"ShopFrame"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1476155649]
-layout_mode = 0
-offset_left = 3.0
-offset_top = 821.0
-offset_right = 1918.0
-offset_bottom = 1012.0
-theme_override_constants/separation = 40
+[node name="VBox" type="VBoxContainer" parent="Frame"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Frame/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Frame/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TitleLabel"
+text = "Quota"
+vertical_alignment = 1
+
+[node name="Cash" type="Label" parent="Frame/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CashLabel"
+text = "0$"
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Frame/VBox"]
+layout_mode = 2
+
+[node name="Left" type="Label" parent="Frame/VBox" unique_id=1720607076]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 72
+text = "0$ left"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Frame/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+step = 1.0
+show_percentage = false
+
+[node name="Info" type="HBoxContainer" parent="Frame/VBox"]
+layout_mode = 2
+
+[node name="Paid" type="Label" parent="Frame/VBox/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DimLabel"
+text = "paid 0 / 0$"
+
+[node name="Days" type="Label" parent="Frame/VBox/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "3 days left"
+
+[node name="Spacer" type="Control" parent="Frame/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Frame/VBox" unique_id=1476155649]
+layout_mode = 2
+theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Max" type="Button" parent="HBoxContainer" unique_id=692426373]
+[node name="50" type="Button" parent="Frame/VBox/HBoxContainer" unique_id=1809330117]
+custom_minimum_size = Vector2(200, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 100
-text = "Pay Max"
+theme_override_font_sizes/font_size = 26
+text = "Pay 50$"
 script = ExtResource("2_yw63d")
 metadata/_custom_type_script = "uid://cpe2ml4pgkvvj"
 
-[node name="100" type="Button" parent="HBoxContainer" unique_id=289419864]
+[node name="100" type="Button" parent="Frame/VBox/HBoxContainer" unique_id=289419864]
+custom_minimum_size = Vector2(200, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 100
-text = "Pay: 100"
+theme_override_font_sizes/font_size = 26
+text = "Pay 100$"
 script = ExtResource("2_yw63d")
 metadata/_custom_type_script = "uid://cpe2ml4pgkvvj"
 
-[node name="50" type="Button" parent="HBoxContainer" unique_id=1809330117]
+[node name="Max" type="Button" parent="Frame/VBox/HBoxContainer" unique_id=692426373]
+custom_minimum_size = Vector2(200, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 100
-text = "Pay:50"
+theme_override_font_sizes/font_size = 26
+text = "Pay max"
 script = ExtResource("2_yw63d")
 metadata/_custom_type_script = "uid://cpe2ml4pgkvvj"
 

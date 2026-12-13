@@ -1,5 +1,5 @@
 class_name ItemsDetailed
-extends PanelContainer
+extends MarginContainer
 
 
 var itemName:String;
@@ -15,9 +15,10 @@ var grandparent: Node
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sellButton.pressed.connect(sell)
-	$VBoxContainer/ItemName.text = itemName
+	$VBoxContainer/ItemName.text = itemName.capitalize()
 	$VBoxContainer/Texture.texture = Global.ITEM_ICONS.get(itemName)
-	$VBoxContainer/SellAmount.text = str(sellAmount) + " X " + str(itemCount)
+	$VBoxContainer/SellAmount.text = "x%s, %d$ each" % [String.num(itemCount, 2), sellAmount]
+	$VBoxContainer/Total.text = "%d$" % roundi(itemCount * sellAmount)
 	
 func sell() -> void:
 	Inventory.cash += roundi(itemCount * sellAmount)
@@ -31,3 +32,4 @@ func sell() -> void:
 	p.play()
 	grandparent.queue_free()
 	self.queue_free()
+	parent.itemSold.call_deferred()

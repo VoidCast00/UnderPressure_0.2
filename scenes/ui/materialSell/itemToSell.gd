@@ -11,8 +11,10 @@ var parent: Node
 
 func _ready() -> void:
 	sellButton.pressed.connect(showDetail)
-	$HBox/ItemName.text = str(itemName)
-	$HBox/Count.text = "%.2f" % itemCount + "g  X " + "%.0f" % sellAmount
+	$HBox/Icon.texture = Global.ITEM_ICONS.get(itemName)
+	$HBox/ItemName.text = itemName.capitalize()
+	$HBox/Count.text = "x" + String.num(itemCount, 2)
+	$HBox/Value.text = "%d$" % roundi(itemCount * sellAmount)
 
 	
 func showDetail():

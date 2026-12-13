@@ -22,7 +22,7 @@ func _ready() -> void:
 func _setup_icon() -> void:
 	var path := "res://assets/traits/%s.png" % id
 	if not ResourceLoader.exists(path):
-		trait_icon.hide()
+		trait_icon.self_modulate.a = 0.0  #invisible but keeps its space, so the text lines up
 		return
 
 	var box := StyleBoxTexture.new()
