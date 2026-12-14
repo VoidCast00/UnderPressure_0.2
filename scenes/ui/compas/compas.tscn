@@ -1,18 +1,27 @@
 [gd_scene format=3 uid="uid://cldhqljaic0k"]
 
 [ext_resource type="Script" uid="uid://cmyb4syjojkt4" path="res://scenes/ui/compas/compas.gd" id="1_gn08d"]
-[ext_resource type="Texture2D" uid="uid://ponu1tfi1r5i" path="res://Compass_SpriteSheet.png" id="2_bf5yu"]
+[ext_resource type="Texture2D" uid="uid://c5p0bwn3xm03w" path="res://scenes/ui/compas/CompasFace.png" id="2_y28wn"]
+[ext_resource type="Texture2D" uid="uid://bojm280wde3uf" path="res://scenes/ui/compas/CompasNeedle.png" id="3_gu20g"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gn08d"]
 
-[node name="Compas" type="PanelContainer" unique_id=559227792]
+[node name="Compas" type="PanelContainer" unique_id=559227792 node_paths=PackedStringArray("face", "needle")]
 offset_right = 200.0
 offset_bottom = 200.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_gn08d")
 script = ExtResource("1_gn08d")
+face = NodePath("Face")
+needle = NodePath("Needle")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=915101275]
+[node name="Face" type="TextureRect" parent="." unique_id=915101275]
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_bf5yu")
+texture = ExtResource("2_y28wn")
+
+[node name="Needle" type="TextureRect" parent="." unique_id=751590508]
+z_index = 1
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_gu20g")

@@ -2,8 +2,8 @@ extends Control
 
 #needle points from the player to the anchor (the red end points at the anchor)
 
-@onready var needle: Line2D = $Line2D
-@onready var face: TextureRect = $TextureRect
+@export var face: TextureRect
+@export var needle: TextureRect
 
 
 func _process(_delta: float) -> void:
