@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://beduk1ppcl53p"]
+
+[ext_resource type="Script" path="res://scenes/ui/hotbar.gd" id="1_m1s8h"]
+
+[node name="toolsInventory" type="Control" unique_id=307621819 node_paths=PackedStringArray("container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 901.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m1s8h")
+container = NodePath("HBoxContainer")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1038283633]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10

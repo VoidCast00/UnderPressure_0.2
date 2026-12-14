@@ -20,7 +20,7 @@ const MINING_TIMES := {
 }
 
 #if something can be mined by laser automaticly by drill too 
-const ORE_CORRECT_MININGTYPE := {
+var ORE_CORRECT_MININGTYPE := {
 	"rock": Inventory.MINING_TOOL.LASER,
 	"iron": Inventory.MINING_TOOL.LASER,
 	"lapis": Inventory.MINING_TOOL.LASER,
@@ -198,7 +198,6 @@ func can_mine(type: String, tool: Inventory.MINING_TOOL) -> bool:
 	match tool:
 		Inventory.MINING_TOOL.DRILL:
 			return not type in CaveManager.CRYSTALS
-		_:
 			return ORE_CORRECT_MININGTYPE.get(type) == tool
 
 

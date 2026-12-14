@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://by8kgbpoaj1g1"]
+
+[ext_resource type="Script" path="res://slot.gd" id="1_c24ra"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ex6o"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0.61960787)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="slot" type="TextureButton" unique_id=1449402525 node_paths=PackedStringArray("label", "texture_rect")]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 112.0
+offset_bottom = 112.0
+script = ExtResource("1_c24ra")
+label = NodePath("Label")
+texture_rect = NodePath("TextureRect")
+
+[node name="Panel" type="Panel" parent="." unique_id=1559642016]
+show_behind_parent = true
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ex6o")
+
+[node name="Label" type="Label" parent="." unique_id=575347798]
+layout_mode = 0
+offset_right = 52.173916
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 20
+text = " 1"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2075898455]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
