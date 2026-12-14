@@ -126,7 +126,7 @@ func _process(delta: float) -> void:
 	mining_timer += delta
 	var duration: float;
 	if Inventory.currentTool == Inventory.MINING_TOOL.DRILL:
-		duration = MINING_TIMES.get(mining_type, 1.0) / Upgrades.mining_speed() * 1.25
+		duration = MINING_TIMES.get(mining_type, 1.0) / Upgrades.mining_speed() * 1.1
 		
 	else:
 		duration = MINING_TIMES.get(mining_type, 1.0) / Upgrades.mining_speed()

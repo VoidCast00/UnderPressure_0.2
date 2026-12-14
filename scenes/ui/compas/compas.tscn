@@ -1,31 +1,9 @@
 [gd_scene format=3 uid="uid://cldhqljaic0k"]
 
 [ext_resource type="Script" uid="uid://cmyb4syjojkt4" path="res://scenes/ui/compas/compas.gd" id="1_gn08d"]
+[ext_resource type="Texture2D" uid="uid://ponu1tfi1r5i" path="res://Compass_SpriteSheet.png" id="2_bf5yu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gn08d"]
-
-[sub_resource type="Gradient" id="Gradient_bf5yu"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.029166667, 0.6875, 0.7416667)
-colors = PackedColorArray(0.3764706, 0, 0, 1, 0.35531357, 0.35531357, 0.3553135, 1, 0, 0, 0, 1, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_fxuej"]
-gradient = SubResource("Gradient_bf5yu")
-width = 200
-height = 200
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.021367522, 0.008547009)
-
-[sub_resource type="Curve" id="Curve_nm1d5"]
-_limits = [0.0, 1.5, 0.0, 1.0]
-_data = [Vector2(0, 0.30882347), 0.0, 0.0, 0, 0, Vector2(0.5, 1.1911764), 0.0, 0.0, 0, 0, Vector2(1, 0.2205882), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="Gradient" id="Gradient_he5u6"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.5)
-colors = PackedColorArray(0, 0, 0, 1, 1, 0, 0, 1)
 
 [node name="Compas" type="PanelContainer" unique_id=559227792]
 offset_right = 200.0
@@ -37,10 +15,4 @@ script = ExtResource("1_gn08d")
 [node name="TextureRect" type="TextureRect" parent="." unique_id=915101275]
 layout_mode = 2
 mouse_filter = 2
-texture = SubResource("GradientTexture2D_fxuej")
-
-[node name="Line2D" type="Line2D" parent="." unique_id=447525529]
-position = Vector2(100, 100)
-points = PackedVector2Array(-94, 0, 0, 0, -1, 0, 94, 0)
-width_curve = SubResource("Curve_nm1d5")
-gradient = SubResource("Gradient_he5u6")
+texture = ExtResource("2_bf5yu")
