@@ -70,11 +70,11 @@ const Items := {
 	}
 }
 
-#tools sold in the shop (Items & Tools page), what they mine comes from MiningBlocksManager.can_mine
+#tools sold in the shop (Items & Tools page), what they mine is decided by Ores.can_mine
 const TOOLS := {
-	"laser": {"cost": 0, "path": "res://data/toolsResources/laser.tres"},
-	"drill": {"cost": 300, "path": "res://data/toolsResources/drill.tres"},
-	"cutter": {"cost": 500, "path": "res://data/toolsResources/cutter.tres"},
+	"laser": {"cost": 0, "path": "res://data/tools/laser.tres"},
+	"drill": {"cost": 300, "path": "res://data/tools/drill.tres"},
+	"cutter": {"cost": 500, "path": "res://data/tools/cutter.tres"},
 }
 
 #id -> level
@@ -123,7 +123,7 @@ func tool_data(id: String) -> ToolsData:
 
 
 func owns_tool(id: String) -> bool:
-	return tool_data(id) in Inventory.ownedTools
+	return tool_data(id) in Tools.ownedTools
 
 
 func can_buy_tool(id: String) -> bool:
@@ -135,7 +135,7 @@ func buy_tool(id: String) -> bool:
 		return false
 
 	Inventory.cash -= TOOLS[id]["cost"]
-	Inventory.add_tool(tool_data(id))
+	Tools.add_tool(tool_data(id))
 	bought.emit(id)
 	return true
 

@@ -13,7 +13,7 @@ var magnet: bool = false
 var playerRefrence: Player
 
 func _ready() -> void:
-	texture.texture = Global.ITEM_ICONS.get(oreType)  #null (no picture) if unknown
+	texture.texture = Ores.icon(oreType)  #null (no picture) if unknown
 
 func _physics_process(delta: float) -> void:
 	if magnet and is_instance_valid(playerRefrence):

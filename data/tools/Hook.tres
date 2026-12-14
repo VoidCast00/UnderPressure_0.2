@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ToolsData" format=3 uid="uid://dbtmx3lbr3dre"]
+
+[ext_resource type="Script" uid="uid://c35sfgo475clm" path="res://scripts/resources/ToolsData.gd" id="1_nc41a"]
+
+[resource]
+script = ExtResource("1_nc41a")
+toolName = "Hook"
+metadata/_custom_type_script = "uid://c35sfgo475clm"

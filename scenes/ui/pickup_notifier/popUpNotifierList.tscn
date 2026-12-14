@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cbpqpcjda2a8k"]
+
+[ext_resource type="Script" uid="uid://vse86tykv3ys" path="res://scenes/ui/pickup_notifier/pop_up_notifier_list.gd" id="1_50lwu"]
+[ext_resource type="PackedScene" uid="uid://bsn56hdwglur4" path="res://scenes/ui/pickup_notifier/pick_up_notifier_slot.tscn" id="2_5jbh4"]
+
+[node name="PopUpNotifier" type="Control" unique_id=265910468 node_paths=PackedStringArray("v_box_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_50lwu")
+pick_up_notifier_slot = ExtResource("2_5jbh4")
+v_box_container = NodePath("VBoxContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=576228077]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_right = 220.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+reverse_sort = true
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=249843292]
+visible = false
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1488131456]
+visible = false
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=394106840]
+visible = false
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="VBoxContainer" unique_id=461959945]
+visible = false
+layout_mode = 2

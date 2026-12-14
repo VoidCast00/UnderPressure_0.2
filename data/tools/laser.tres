@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ToolsData" format=3 uid="uid://c5dre8xkyskno"]
+
+[ext_resource type="Texture2D" uid="uid://bfupoqmv4tm04" path="res://scenes/tools/laser/Laser_Icon.png" id="1_7hrw1"]
+[ext_resource type="Script" uid="uid://c35sfgo475clm" path="res://scripts/resources/ToolsData.gd" id="2_2u202"]
+[ext_resource type="PackedScene" uid="uid://c7i0bkdd8ruyw" path="res://scenes/tools/laser/laser.tscn" id="3_v5a5e"]
+
+[resource]
+script = ExtResource("2_2u202")
+toolName = "Laser"
+icon = ExtResource("1_7hrw1")
+tool = ExtResource("3_v5a5e")
+spawnPoint = "LaserSP"
+metadata/_custom_type_script = "uid://c35sfgo475clm"

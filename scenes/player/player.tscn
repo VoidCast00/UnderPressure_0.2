@@ -164,6 +164,10 @@ region = Rect2(32, 32, 32, 32)
 atlas = ExtResource("2_75vfm")
 region = Rect2(0, 32, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_mining"]
+atlas = ExtResource("2_gmlin")
+region = Rect2(0, 32, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
 atlas = ExtResource("2_gmlin")
 region = Rect2(0, 0, 32, 32)
@@ -417,6 +421,14 @@ animations = [{
 "loop": 1,
 "name": &"laserUnready",
 "speed": 40.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mining")
+}],
+"loop": 0,
+"name": &"mining",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -751,7 +763,7 @@ shape = SubResource("CapsuleShape2D_dovo2")
 position = Vector2(0, -16)
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_8iceo")
-animation = &"swiming"
+animation = &"mining"
 autoplay = "swiming"
 
 [node name="legs" type="AnimatedSprite2D" parent="." unique_id=1713375121]
@@ -799,10 +811,13 @@ autostart = true
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1115321603]
 
 [node name="DrillSP" type="Marker2D" parent="SpawnPoints" unique_id=513049139]
-position = Vector2(0, -21)
+position = Vector2(0, -26)
 
 [node name="LaserSP" type="Marker2D" parent="SpawnPoints" unique_id=838592000]
-position = Vector2(0, -19)
+position = Vector2(0, -27)
+
+[node name="CutterSP" type="Marker2D" parent="SpawnPoints" unique_id=1141383220]
+position = Vector2(-1, -26)
 
 [node name="Flashlight" parent="." unique_id=1062310133 instance=ExtResource("7_qek5x")]
 position = Vector2(0, -5)

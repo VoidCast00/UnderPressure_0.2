@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://chaugulbspsm5"]
+
+[ext_resource type="Script" uid="uid://ckl5r7j0wuhu8" path="res://scenes/ui/shop/itemToSell.gd" id="1_3w3rt"]
+[ext_resource type="Script" uid="uid://cpe2ml4pgkvvj" path="res://scenes/components/animated_button/animated_button.gd" id="2_f3cv8"]
+[ext_resource type="PackedScene" uid="uid://dqxju0u6dp1vg" path="res://scenes/ui/shop/itemSellInfo.tscn" id="2_xvdcr"]
+
+[node name="Item" type="PanelContainer" unique_id=649771014]
+size_flags_horizontal = 3
+theme_type_variation = &"Card"
+script = ExtResource("1_3w3rt")
+item_sell_info = ExtResource("2_xvdcr")
+
+[node name="HBox" type="HBoxContainer" parent="." unique_id=1319891233]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="HBox"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemName" type="Label" parent="HBox" unique_id=959069076]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Item"
+
+[node name="Count" type="Label" parent="HBox" unique_id=1844375222]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "x0"
+horizontal_alignment = 2
+
+[node name="Value" type="Label" parent="HBox"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_type_variation = &"PriceLabel"
+text = "0$"
+horizontal_alignment = 2
+
+[node name="Sell" type="Button" parent="HBox" unique_id=403204074]
+custom_minimum_size = Vector2(80, 38)
+layout_mode = 2
+size_flags_vertical = 4
+text = "View"
+script = ExtResource("2_f3cv8")
+metadata/_custom_type_script = "uid://cpe2ml4pgkvvj"
