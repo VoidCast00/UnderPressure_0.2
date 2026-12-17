@@ -19,4 +19,6 @@ func _process(_delta: float) -> void:
 	#screen positions, so it stays right even if the camera moves or rotates
 	var from := player.get_global_transform_with_canvas().origin
 	var to := anchor.get_global_transform_with_canvas().origin
-	needle.rotation = from.angle_to_point(to)
+	#spin around the middle (not the top-left corner), the needle art points up -> +90°
+	needle.pivot_offset = needle.size / 2.0
+	needle.rotation = from.angle_to_point(to) + PI / 2.0
