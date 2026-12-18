@@ -27,6 +27,7 @@ extends Node
 var current_env: Node = null
 var is_loading := false
 var waiting_after_death := false #death screen is waiting for any key
+var has_dived := false #false until the first dive starts (the game also starts in the shop)
 
 const MIN_LOADING_TIME := 1.0 #seconds the loading screen stays up at least
 
@@ -86,6 +87,7 @@ func loadWaterEnviroment() -> void:
 	oxygen_gauge.show()
 	tools_inventory.show()
 	depth_label.show()
+	has_dived = true
 	loading.show_message("Loading...", "Quota: %d" % Global.quota)
 
 	var days_left := Global.deadline - Global.day
@@ -101,6 +103,11 @@ func loadWaterEnviroment() -> void:
 
 
 func loadShopEnviroment() -> void:
+	#back up from the first dive: the dive hints are over, the shop gets a sell arrow once
+	if has_dived and Global.firstDive:
+		Global.firstDive = false
+		Global.showSellHint = true
+
 	var days_left := Global.deadline - Global.day
 	var text := "1. day remeaning" if days_left == 1 else "%d. days remaning" % days_left
 	loading.show_message(text, "Quota: %d" % Global.quota)

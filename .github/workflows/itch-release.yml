@@ -1,0 +1,75 @@
+# Builds Windows, Linux and Web and uploads them to itch.io with butler.
+#
+# Runs when you push a version tag:   git tag v1.1 && git push origin v1.1
+# or by hand: GitHub -> Actions -> "Release to itch.io" -> Run workflow.
+# How-to for the team: see README.md -> "Releasing to itch.io".
+#
+# Needs one repo secret: BUTLER_API_KEY (itch.io -> Settings -> API keys).
+
+name: Release to itch.io
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.8"
+  ITCH_TARGET: "polonium-204/under-pressure"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Godot and export templates
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-stable
+
+      - name: Install Godot and export templates
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          mkdir -p ~/godot ~/.local/share/godot/export_templates
+          curl -sSL -o godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -sSL -o templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q templates.tpz
+          mv templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          rm godot.zip templates.tpz
+
+      - name: Install butler
+        run: |
+          curl -sSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          mkdir -p ~/butler && unzip -q butler.zip -d ~/butler && chmod +x ~/butler/butler
+          ~/butler/butler -V
+
+      - name: Export
+        run: |
+          mkdir -p build/windows build/linux build/web
+          ~/godot/godot --headless --path . --import || true
+          ~/godot/godot --headless --path . --export-release "Windows" build/windows/UnderPressure.exe
+          ~/godot/godot --headless --path . --export-release "Linux" build/linux/UnderPressure.x86_64
+          ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
+          for f in build/windows/UnderPressure.exe build/linux/UnderPressure.x86_64 build/web/index.html; do
+            test -s "$f" || { echo "missing $f"; exit 1; }
+          done
+
+      - name: Upload to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"  #tag v1.1 -> version 1.1 on itch
+          [ "$GITHUB_REF_TYPE" = "tag" ] || version="dev-${GITHUB_SHA::7}"  #started by hand
+          ~/butler/butler push build/windows "$ITCH_TARGET:windows" --userversion "$version"
+          ~/butler/butler push build/linux   "$ITCH_TARGET:linux"   --userversion "$version"
+          ~/butler/butler push build/web     "$ITCH_TARGET:html5"   --userversion "$version"

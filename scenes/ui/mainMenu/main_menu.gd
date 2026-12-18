@@ -15,7 +15,7 @@ func _ready() -> void:
 
 
 func _on_start_pressed() -> void:
-	if Global.tutorialDone:
+	if Global.MainMenuTutorialDone:
 		start_game()
 		return
 
@@ -31,7 +31,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_pressed() and not event.is_echo():
 		waitingForTutorial = false
-		Global.tutorialDone = true
+		Global.MainMenuTutorialDone = true
 		tutorial.hide()
 		get_viewport().set_input_as_handled()
 		start_game()

@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://ba7vddmnq4tp"]
 
-[ext_resource type="Script" path="res://scenes/cave/mining/mining_effects.gd" id="mining_effects"]
 [ext_resource type="PackedScene" uid="uid://dcbh3t1vcddv8" path="res://scenes/player/player.tscn" id="1_ibr66"]
 [ext_resource type="Script" uid="uid://dya6n0ugxdo3n" path="res://scenes/cave/subpixelCamera.gd" id="2_iqo5d"]
 [ext_resource type="Script" uid="uid://dpvdyqogqjqu8" path="res://scenes/cave/generation/caveManager.gd" id="3_g0opn"]
@@ -28,6 +27,8 @@
 [ext_resource type="Texture2D" uid="uid://b5ujv6qscuhvf" path="res://assets/tilesets/Fluorite.png" id="15_v8fik"]
 [ext_resource type="Texture2D" uid="uid://d2t8hyuwa73vi" path="res://assets/tilesets/Magmarine.png" id="16_dsp2r"]
 [ext_resource type="Script" uid="uid://dfiau56xl7g28" path="res://scenes/cave/depth_atmosphere.gd" id="20_atmos"]
+[ext_resource type="Script" uid="uid://b44m77em2xun6" path="res://scenes/cave/tutorial.gd" id="25_54tg8"]
+[ext_resource type="Script" uid="uid://g8kwoii0l82t" path="res://scenes/cave/mining/mining_effects.gd" id="mining_effects"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3aygq"]
 shader = ExtResource("4_g0opn")
@@ -859,6 +860,20 @@ shader = ExtResource("12_lob5d")
 shader_parameter/fade_start = 1.0
 shader_parameter/fade_end = 0.0
 
+[sub_resource type="Gradient" id="Gradient_64uja"]
+interpolation_mode = 1
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.090277776, 0.3888889, 0.5381944)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_imvs5"]
+gradient = SubResource("Gradient_64uja")
+width = 20
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
 [node name="CaveEnviroment" type="Node2D" unique_id=647867534]
 
 [node name="Entities" type="Node2D" parent="." unique_id=1331239193]
@@ -915,7 +930,7 @@ cave = NodePath("../WorldGenerator")
 items = NodePath("../../Entities/Items")
 oreItemScene = ExtResource("6_tqpg4")
 
-[node name="MiningEffects" type="Node" parent="Static" node_paths=PackedStringArray("manager", "cave", "miningParticle", "wrongToolMiningParticle", "after_break_par", "break_sound")]
+[node name="MiningEffects" type="Node" parent="Static" unique_id=1481304233 node_paths=PackedStringArray("manager", "cave", "miningParticle", "wrongToolMiningParticle", "after_break_par", "break_sound")]
 script = ExtResource("mining_effects")
 manager = NodePath("../MiningBlocksManager")
 cave = NodePath("../WorldGenerator")
@@ -924,7 +939,7 @@ wrongToolMiningParticle = NodePath("../WrongToolSparks")
 after_break_par = NodePath("../AfterBreakPar")
 break_sound = NodePath("BreakSound")
 
-[node name="BreakSound" type="AudioStreamPlayer" parent="Static/MiningEffects"]
+[node name="BreakSound" type="AudioStreamPlayer" parent="Static/MiningEffects" unique_id=1923028359]
 max_polyphony = 4
 
 [node name="WorldGenerator" type="Node" parent="Static" unique_id=85954663 node_paths=PackedStringArray("caveTilemap", "oreTilemap", "transport")]
@@ -1012,8 +1027,22 @@ text = "press: E"
 
 [node name="Anchor" type="Sprite2D" parent="Static/TransportUp" unique_id=1391071265]
 material = SubResource("ShaderMaterial_pd0ml")
-position = Vector2(16, -161)
+position = Vector2(15, -160)
 texture = ExtResource("13_r1ge6")
+
+[node name="Tutorial" type="Node2D" parent="Static" unique_id=825264743]
+script = ExtResource("25_54tg8")
+
+[node name="LaserTutorial" type="Sprite2D" parent="Static/Tutorial" unique_id=898480695]
+texture = SubResource("GradientTexture2D_imvs5")
+
+[node name="Label" type="Label" parent="Static/Tutorial/LaserTutorial" unique_id=863997069]
+offset_left = -31.0
+offset_top = -15.0
+offset_right = 37.0
+offset_bottom = -4.0
+theme_override_font_sizes/font_size = 10
+text = "🖱️Hold RBM to mine"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1700140599]
 layer = -1

@@ -24,6 +24,7 @@ var currentTool := MINING_TOOL.LASER:
 		toolChanged.emit()
 
 
+
 func _ready() -> void:
 	#start with the laser in slot 1, the rest is bought in the shop
 	hotbar.resize(slotCount)
