@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bds22acncap3y" path="res://assets/player/animations/Scuba_Diver_LegsSprite.png" id="3_lvxji"]
 [ext_resource type="AudioStream" uid="uid://0sye1sxv3rja" path="res://assets/audio/sfx/player/breathing.mp3" id="5_p47bc"]
 [ext_resource type="Texture2D" uid="uid://dlaywwgkk8406" path="res://assets/player/particles/bubbleBig.png" id="7_0owmy"]
-[ext_resource type="PackedScene" uid="uid://dnlveuyffi7ih" path="res://flashlight.tscn" id="7_qek5x"]
+[ext_resource type="PackedScene" uid="uid://dnlveuyffi7ih" path="res://scenes/player/flashlight/flashlight.tscn" id="7_qek5x"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dovo2"]
 radius = 5.0

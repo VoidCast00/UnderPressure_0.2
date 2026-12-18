@@ -16,6 +16,7 @@ extends CharacterBody2D
 var glowStickScene:PackedScene = preload("res://scenes/items/glowStick/glow_stick.tscn")
 
 @export var glow_sticks: Node2D
+@onready var flashlight: Node2D = $Flashlight  #only on after buying it in the shop (Items & Tools)
 
 #tool pose================================================
 #holding left click: torso shows "mining" (hands forward, last frame of Scuba_Diver_Torso.png) and the tool shows
@@ -34,6 +35,7 @@ var start_depth := 0  #what the anchor slider was set to
 
 func _ready() -> void:
 	Global.player = self
+	flashlight.visible = Upgrades.owns_item("Flashlight")
 	start_y = global_position.y
 	start_depth = Global.depthLevel
 	for holder in tool_holders:

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnlveuyffi7ih"]
 
-[ext_resource type="Script" uid="uid://rfsvxs38th7v" path="res://flashlight.gd" id="1_nnxok"]
+[ext_resource type="Script" uid="uid://rfsvxs38th7v" path="res://scenes/player/flashlight/flashlight.gd" id="1_nnxok"]
 
 [sub_resource type="Gradient" id="Gradient_0kh7f"]
 offsets = PackedFloat32Array(0.8761905, 1)

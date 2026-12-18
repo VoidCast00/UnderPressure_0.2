@@ -73,6 +73,7 @@ func _ready() -> void:
 
 	for id in Upgrades.Items:
 		var Item: BuyingObjUI = BuyItem.instantiate()
+		Item.id = id
 		Item.itemName = str(Upgrades.Items[id]["name"])
 		Item.description = str(Upgrades.Items[id]["desc"])
 		Item.sellAmount = float(Upgrades.Items[id]["cost"])

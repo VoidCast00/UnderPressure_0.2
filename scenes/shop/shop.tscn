@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dbmst3jt4yf6m" path="res://assets/surface/QuotaMachine_Spritesheet.png" id="12_vffn7"]
 [ext_resource type="Script" uid="uid://cgviesvg0bj7g" path="res://scenes/shop/quota.gd" id="12_vrkee"]
 [ext_resource type="Script" uid="uid://bthh6tmfqik0e" path="res://scenes/shop/weather_manager.gd" id="13_rve61"]
+[ext_resource type="Script" path="res://scenes/shop/sell_arrow.gd" id="14_sellarrow"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_uaush"]
 distance = 69.0
@@ -796,6 +797,35 @@ offset_right = 241.0
 offset_bottom = 143.0
 theme_override_font_sizes/font_size = 32
 text = "press: E"
+
+[node name="SellArrow" type="Node2D" parent="Shop" unique_id=1846203517]
+z_index = 20
+position = Vector2(324, -131)
+script = ExtResource("14_sellarrow")
+
+[node name="Pivot" type="Node2D" parent="Shop/SellArrow" unique_id=1393820471]
+
+[node name="Fill" type="Polygon2D" parent="Shop/SellArrow/Pivot" unique_id=1504729163]
+color = Color(1, 0.86, 0.25, 1)
+polygon = PackedVector2Array(0, 0, 45, -50, 16, -50, 16, -115, -16, -115, -16, -50, -45, -50)
+
+[node name="Outline" type="Line2D" parent="Shop/SellArrow/Pivot" unique_id=1062947318]
+points = PackedVector2Array(0, 0, 45, -50, 16, -50, 16, -115, -16, -115, -16, -50, -45, -50)
+closed = true
+width = 8.0
+default_color = Color(0.02, 0.05, 0.1, 1)
+
+[node name="Label" type="Label" parent="Shop/SellArrow" unique_id=1185736402]
+offset_left = -60.0
+offset_top = -205.0
+offset_right = 60.0
+offset_bottom = -145.0
+theme_override_colors/font_color = Color(1, 0.86, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 48
+text = "Sell"
+horizontal_alignment = 1
 
 [node name="Transport" type="Node2D" parent="." unique_id=685474258 node_paths=PackedStringArray("press_e")]
 position = Vector2(-1699, 348)

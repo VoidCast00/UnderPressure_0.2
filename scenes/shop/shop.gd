@@ -1,24 +1,15 @@
 extends Node2D
 
-const SellArrow := preload("res://scenes/shop/sell_arrow.gd")
-
 var playerInside:bool = false
 @onready var shop_ui: Control = Global.shop_ui
 @export var press_e: Label
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-
-var sell_arrow: Node2D = null  #only after the first dive, until the shop is opened
+@onready var sell_arrow: Node2D = $SellArrow  #only after the first dive, until the shop is opened
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#first time back up with something to sell -> point at the shop
-	if Global.showSellHint and Inventory.used_space() > 0:
-		sell_arrow = SellArrow.new()
-		add_child(sell_arrow)
-		var tex := sprite.sprite_frames.get_frame_texture(sprite.animation, 0)
-		var top := sprite.global_position.y - tex.get_height() * sprite.global_scale.y / 2.0
-		sell_arrow.target = Vector2(sprite.global_position.x, top - 30.0)
+	sell_arrow.visible = Global.showSellHint and Inventory.used_space() > 0
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -30,10 +21,9 @@ func _process(delta: float) -> void:
 			shop_ui.visible = true
 
 	#found the shop, the arrow is done
-	if sell_arrow and shop_ui.visible:
+	if sell_arrow.visible and shop_ui.visible:
 		Global.showSellHint = false
-		sell_arrow.queue_free()
-		sell_arrow = null
+		sell_arrow.hide()
 
 
 

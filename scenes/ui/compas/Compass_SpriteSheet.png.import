@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ponu1tfi1r5i"
-path="res://.godot/imported/Compass_SpriteSheet.png-8fb32a750c379fafc70b53d0686d83bd.ctex"
+path="res://.godot/imported/Compass_SpriteSheet.png-347fb7e936a41621162b3922e2bf56c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Compass_SpriteSheet.png"
-dest_files=["res://.godot/imported/Compass_SpriteSheet.png-8fb32a750c379fafc70b53d0686d83bd.ctex"]
+source_file="res://scenes/ui/compas/Compass_SpriteSheet.png"
+dest_files=["res://.godot/imported/Compass_SpriteSheet.png-347fb7e936a41621162b3922e2bf56c9.ctex"]
 
 [params]
 

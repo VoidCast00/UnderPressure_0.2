@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 #everything the player sees while playing: oxygen, depth, inventory (hold the inventory key)
-#+ first-dive hints under the depth label:
+#+ first-dive hints in the Hint label under the depth meter:
 #   "Press Tab to see your inventory" after the first pickup (once the laser tutorial is done), until Tab is pressed
 #   "Low O2! Follow the compass to the anchor" when 20 s of oxygen are left
 
@@ -11,26 +11,13 @@ const LOW_O2_HINT := 20.0  #seconds of oxygen left
 @onready var oxygen_gauge: OxygenGauge = $OxygenGauge
 @onready var low_o2_blur: ColorRect = $LowO2Blur
 @onready var label: Label = $Panel/Label
+@onready var hint: Label = $Hint
 
-var hint := Label.new()
 var inventory_hint_waiting := false  #picked something up, didn't open the inventory yet
 
 
 func _ready() -> void:
-	#same look as the depth label, just below it
-	hint.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	hint.offset_left = -400
-	hint.offset_right = 400
-	hint.offset_top = 140
-	hint.offset_bottom = 180
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_size_override("font_size", 30)
-	hint.add_theme_color_override("font_color", Color(1, 0.86, 0.25))
-	hint.add_theme_color_override("font_outline_color", Color(0.02, 0.05, 0.1))
-	hint.add_theme_constant_override("outline_size", 8)
 	hint.hide()
-	add_child(hint)
-
 	Inventory.changed.connect(_on_inventory_changed)
 
 
@@ -55,6 +42,7 @@ func _on_inventory_changed(_item: String, amount: float) -> void:
 
 
 func _update_hint() -> void:
+	#opened the inventory -> that hint is done
 	if inventory_hint_waiting and inventory_ui.visible:
 		inventory_hint_waiting = false
 		Global.inventoryHintDone = true
@@ -64,11 +52,11 @@ func _update_hint() -> void:
 		if Inventory.oxygen > 0.0 and Inventory.oxygen <= LOW_O2_HINT:
 			text = "Low O2! Follow the compass to the anchor"
 		elif inventory_hint_waiting and Global.laserTutorialDone:  #don't talk over the "hold LMB" ring
-			text = "Press %s to see your inventory" % _key_name("inventory")
+			text = "Press " + _key_name("inventory") + " to see your inventory"
 
 	hint.visible = text != ""
 	hint.text = text
-	hint.modulate.a = 0.75 + 0.25 * sin(Time.get_ticks_msec() / 200.0)
+	hint.modulate.a = 0.75 + 0.25 * sin(Time.get_ticks_msec() / 200.0)  #slow blink
 
 
 #key bound to an action, as text ("Tab")

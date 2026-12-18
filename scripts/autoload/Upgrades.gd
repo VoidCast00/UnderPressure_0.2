@@ -62,12 +62,19 @@ const ALL := {
 		"once": true,
 	},
 }
+#once = bought one time and kept forever (the button shows "Owned" after that)
 const Items := {
 	"Glowstick": {
 		"name": "Glowstick",
 		"desc": "Emit green light on small radius and have basic physics",
 		"cost": 3,
-	}
+	},
+	"Flashlight": {
+		"name": "Flashlight",
+		"desc": "Lights up where you point the mouse. Buy once, works on every dive.",
+		"cost": 150,
+		"once": true,
+	},
 }
 
 #tools sold in the shop (Items & Tools page), what they mine is decided by Ores.can_mine
@@ -79,6 +86,8 @@ const TOOLS := {
 
 #id -> level
 var upgradeItems := {}
+#items from Items with "once" that were bought (id -> true)
+var ownedItems := {}
 
 #current value of an upgrade
 func value(id: String) -> float:
@@ -112,6 +121,27 @@ func buy(id: String) -> bool:
 		"None_DeadLine":
 			Global.deadline += 1
 
+	bought.emit(id)
+	return true
+
+
+#=== items =====================================================================
+
+func owns_item(id: String) -> bool:
+	return ownedItems.has(id)
+
+
+func can_buy_item(id: String) -> bool:
+	return not owns_item(id) and Inventory.cash >= Items[id]["cost"]
+
+
+func buy_item(id: String) -> bool:
+	if not can_buy_item(id):
+		return false
+
+	Inventory.cash -= Items[id]["cost"]
+	if Items[id].get("once", false):
+		ownedItems[id] = true
 	bought.emit(id)
 	return true
 

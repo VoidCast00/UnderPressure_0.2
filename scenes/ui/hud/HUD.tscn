@@ -75,3 +75,19 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 22
 text = "1000m"
 script = ExtResource("6_oyc05")
+
+[node name="Hint" type="Label" parent="." unique_id=1730558214]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 140.0
+offset_right = 400.0
+offset_bottom = 180.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "Press Tab to see your inventory"
+horizontal_alignment = 1
