@@ -66,12 +66,12 @@ const ALL := {
 const Items := {
 	"Glowstick": {
 		"name": "Glowstick",
-		"desc": "Emit green light on small radius and have basic physics",
+		"desc": "Emit green light - INFINiTE FOR NOW press LMB",
 		"cost": 3,
 	},
 	"Flashlight": {
 		"name": "Flashlight",
-		"desc": "Lights up where you point the mouse. Buy once, works on every dive.",
+		"desc": "Lights up =). Buy once works on every dive.",
 		"cost": 150,
 		"once": true,
 	},
@@ -197,4 +197,3 @@ func _roll_drop(type: String, id: String, amount: int) -> void:
 	if randf() < value(id):
 		#add directly, emitting Global.mined again would trigger all upgrades again
 		Inventory.add(type, amount)
-

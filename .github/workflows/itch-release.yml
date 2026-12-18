@@ -53,13 +53,21 @@ jobs:
           mkdir -p ~/butler && unzip -q butler.zip -d ~/butler && chmod +x ~/butler/butler
           ~/butler/butler -V
 
+      #fresh checkout has no .godot folder: the first import only builds the class/autoload list
+      #and always prints "Cannot infer the type" errors, so it runs quietly. The second one is the real check.
+      - name: Import project
+        run: |
+          ~/godot/godot --headless --path . --import > /dev/null 2>&1 || true
+          ~/godot/godot --headless --path . --import
+
+      #stops (nothing uploaded) if a script has a real error
       - name: Export
         run: |
           mkdir -p build/windows build/linux build/web
-          ~/godot/godot --headless --path . --import || true
-          ~/godot/godot --headless --path . --export-release "Windows" build/windows/UnderPressure.exe
-          ~/godot/godot --headless --path . --export-release "Linux" build/linux/UnderPressure.x86_64
-          ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
+          ~/godot/godot --headless --path . --export-release "Windows" build/windows/UnderPressure.exe 2>&1 | tee export.log
+          ~/godot/godot --headless --path . --export-release "Linux" build/linux/UnderPressure.x86_64 2>&1 | tee -a export.log
+          ~/godot/godot --headless --path . --export-release "Web" build/web/index.html 2>&1 | tee -a export.log
+          if grep -q "SCRIPT ERROR" export.log; then echo "script errors, not uploading"; exit 1; fi
           for f in build/windows/UnderPressure.exe build/linux/UnderPressure.x86_64 build/web/index.html; do
             test -s "$f" || { echo "missing $f"; exit 1; }
           done
